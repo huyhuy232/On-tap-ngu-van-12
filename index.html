@@ -1,0 +1,1574 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Văn 12 · Tự Ôn HK1 (KNTT 12 · Chuẩn 6–4)</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Font: Be Vietnam Pro -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Be Vietnam Pro"', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'sans-serif'],
+          },
+          colors: {
+            paper: '#F6F6F3',
+            card: '#FFFFFF',
+            line: '#E5E5DF',
+            ink: '#1F2933',
+            sub: '#5A6570',
+            accent: { DEFAULT: '#254E5A', soft: '#EBF2F4', dark: '#1B3A43' },
+            adv: { DEFAULT: '#4A4E7A', soft: '#F0F1F7', border: '#D2D4E4' },
+            ok: { DEFAULT: '#2F6F4E', soft: '#EDF5F0', border: '#BDD7C8' },
+            warn: { DEFAULT: '#9A3412', soft: '#FDF3EE', border: '#E8C5B5' },
+          },
+          borderRadius: {
+            card: '14px',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    html, body {
+      background-color: #F6F6F3;
+      color: #1F2933;
+      font-family: 'Be Vietnam Pro', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+      scroll-behavior: smooth;
+    }
+    .soft-shadow {
+      box-shadow: 0 1px 2px rgba(31, 41, 51, 0.04), 0 4px 12px rgba(31, 41, 51, 0.03);
+    }
+    /* Flip card 3D */
+    .flip-scene { perspective: 1200px; }
+    .flip-inner {
+      position: relative;
+      width: 100%;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+    }
+    .flip-inner.is-flipped { transform: rotateY(180deg); }
+    .flip-face {
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    .flip-back {
+      position: absolute;
+      inset: 0;
+      transform: rotateY(180deg);
+      overflow-y: auto;
+    }
+    /* Highlight classes for anatomy */
+    .hl-1 { background: #EBF2F4; color: #1B3A43; border-bottom: 2px solid #254E5A; padding: 1px 4px; border-radius: 4px; font-weight: 600; }
+    .hl-2 { background: #FDF3EE; color: #7C2D12; border-bottom: 2px solid #9A3412; padding: 1px 4px; border-radius: 4px; font-weight: 600; }
+    .hl-3 { background: #EDF5F0; color: #1E4D35; border-bottom: 2px solid #2F6F4E; padding: 1px 4px; border-radius: 4px; font-weight: 600; }
+    .hl-4 { background: #F0F1F7; color: #36395A; border-bottom: 2px solid #4A4E7A; padding: 1px 4px; border-radius: 4px; font-weight: 600; }
+    .hl-dim { color: #8A949E; }
+    .fade-in { animation: fadeIn 0.18s ease-out; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(3px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-thumb { background: #CFD4CE; border-radius: 99px; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col pb-20 md:pb-8">
+
+  <!-- ===================== TOP HEADER ===================== -->
+  <header class="sticky top-0 z-30 bg-card/95 backdrop-blur border-b border-line">
+    <div class="max-w-6xl mx-auto px-4 h-14 md:h-16 flex items-center justify-between gap-4">
+      <button onclick="switchMain('knowledge')" class="flex items-center gap-2.5 text-left shrink-0 group">
+        <div class="w-8 h-8 rounded-lg bg-accent text-white flex items-center justify-center shrink-0">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z" />
+          </svg>
+        </div>
+        <div class="leading-tight">
+          <div class="font-bold text-ink text-sm md:text-[15px] group-hover:text-accent transition">Văn 12 · Tự Ôn HK1</div>
+          <div class="text-[11px] text-sub hidden sm:block">KNTT 12 Tập 1 (tái bản) · Chuẩn 6,0 Đọc hiểu – 4,0 Viết</div>
+        </div>
+      </button>
+
+      <!-- Desktop Tabs -->
+      <nav class="hidden md:flex items-center gap-1 h-full" aria-label="Điều hướng chính">
+        <button onclick="switchMain('knowledge')" id="dnav-knowledge" class="h-full px-4 text-sm font-semibold border-b-2 transition flex items-center gap-2">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+          Kho kiến thức
+        </button>
+        <button onclick="switchMain('reading')" id="dnav-reading" class="h-full px-4 text-sm font-medium border-b-2 transition flex items-center gap-2">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-6a2 2 0 0 1 2-2m14 0V9a2 2 0 0 0-2-2M5 11V9a2 2 0 0 1 2-2m0 0V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v2M7 7h10"/></svg>
+          Đọc hiểu
+        </button>
+        <button onclick="switchMain('writing')" id="dnav-writing" class="h-full px-4 text-sm font-medium border-b-2 transition flex items-center gap-2">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-5m-1.414-9.414a2 2 0 1 1 2.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+          Cẩm nang Viết
+        </button>
+      </nav>
+
+      <!-- Progress chip (NO timer) -->
+      <div id="header-progress-chip" class="px-2.5 py-1 rounded-full bg-accent-soft text-accent text-xs font-semibold shrink-0">
+        0/4 thể loại xong
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================== MAIN CONTENT ===================== -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-5 md:py-7">
+
+    <!-- ============================================================= -->
+    <!-- TAB 1: KHO KIẾN THỨC (MẶC ĐỊNH MỞ)                            -->
+    <!-- ============================================================= -->
+    <section id="main-knowledge" class="fade-in space-y-5">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-2 pb-3 border-b border-line">
+        <div>
+          <h1 class="text-xl md:text-2xl font-bold text-ink tracking-tight">Kho kiến thức</h1>
+          <p class="text-xs md:text-sm text-sub mt-0.5">Bám sát SGK Ngữ văn 12 Tập 1 – Kết nối tri thức (tái bản lần 2 / 2026–2027) · Đề thi chuẩn 6,0 – 4,0.</p>
+        </div>
+        <span class="text-xs text-sub bg-card border border-line px-3 py-1 rounded-full self-start md:self-auto">Tự học 15–30 phút · Không bấm giờ</span>
+      </div>
+
+      <!-- 4 Sub-tabs (pill switcher) -->
+      <div class="flex gap-2 overflow-x-auto no-scrollbar pb-1" role="tablist">
+        <button onclick="switchKTab('matrix')" id="ktab-matrix" class="ktab-btn px-3.5 py-2 rounded-xl text-xs md:text-sm font-semibold whitespace-nowrap border transition">1. Ma trận 6–4 &amp; Barem</button>
+        <button onclick="switchKTab('sgk')" id="ktab-sgk" class="ktab-btn px-3.5 py-2 rounded-xl text-xs md:text-sm font-semibold whitespace-nowrap border transition">2. Đúng SGK KNTT 12</button>
+        <button onclick="switchKTab('lab')" id="ktab-lab" class="ktab-btn px-3.5 py-2 rounded-xl text-xs md:text-sm font-semibold whitespace-nowrap border transition">3. Công cụ &amp; Tiếng Việt</button>
+        <button onclick="switchKTab('formula')" id="ktab-formula" class="ktab-btn px-3.5 py-2 rounded-xl text-xs md:text-sm font-semibold whitespace-nowrap border transition">4. Công thức 6 câu</button>
+      </div>
+
+      <div id="k-body" class="space-y-5"></div>
+    </section>
+
+    <!-- ============================================================= -->
+    <!-- TAB 2: ĐỌC HIỂU (CHỌN TỰ DO 4 THỂ LOẠI)                       -->
+    <!-- ============================================================= -->
+    <section id="main-reading" class="hidden fade-in space-y-5">
+      <!-- Genre Selection Menu -->
+      <div id="reading-menu" class="space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pb-3 border-b border-line">
+          <div>
+            <h1 class="text-xl md:text-2xl font-bold text-ink tracking-tight">Đọc hiểu theo thể loại</h1>
+            <p class="text-xs md:text-sm text-sub mt-0.5">Tự chọn bất kỳ chuyên đề nào. Học bằng thẻ lật tư duy + đố mẹo ngắn + mini-test chuẩn 6 câu / 6,0 điểm.</p>
+          </div>
+          <span class="text-xs text-sub bg-card border border-line px-3 py-1 rounded-full self-start sm:self-auto">Tự lưu vị trí đang học</span>
+        </div>
+        <div id="reading-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      </div>
+
+      <!-- Active Deck View -->
+      <div id="reading-deck" class="hidden max-w-3xl mx-auto space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <button onclick="backToReadingMenu()" class="inline-flex items-center gap-1.5 text-xs md:text-sm font-medium text-sub hover:text-ink transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+            Quay lại menu
+          </button>
+          <div class="flex items-center gap-1.5">
+            <button onclick="setDeckFilter('all')" id="df-all" class="px-2.5 py-1 rounded-lg text-xs font-semibold border transition">Tất cả</button>
+            <button onclick="setDeckFilter('base')" id="df-base" class="px-2.5 py-1 rounded-lg text-xs font-semibold border transition">Nền tảng (7–8đ)</button>
+            <button onclick="setDeckFilter('adv')" id="df-adv" class="px-2.5 py-1 rounded-lg text-xs font-semibold border transition">Nâng cao (8–10đ)</button>
+          </div>
+        </div>
+
+        <div class="bg-card border border-line rounded-card p-4 soft-shadow space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h2 id="deck-heading" class="text-base md:text-lg font-bold text-ink">Tên chuyên đề</h2>
+            <button onclick="openMiniTest()" class="text-xs font-semibold text-accent hover:underline shrink-0">Chuyển sang Mini-test (6 câu / 6,0đ)</button>
+          </div>
+          <div class="flex items-center gap-3">
+            <div class="flex-1 h-2 bg-paper rounded-full overflow-hidden">
+              <div id="deck-bar" class="h-full bg-accent rounded-full transition-all duration-300" style="width: 0%"></div>
+            </div>
+            <span id="deck-counter" class="text-xs font-semibold text-sub shrink-0">1 / 1</span>
+          </div>
+        </div>
+
+        <div id="deck-stage"></div>
+
+        <div id="deck-nav" class="flex flex-wrap items-center justify-between gap-2 pt-1">
+          <button onclick="deckPrev()" id="btn-d-prev" class="px-4 py-2.5 rounded-xl bg-card border border-line text-xs md:text-sm font-medium text-ink hover:border-accent/50 disabled:opacity-40 transition">← Câu trước</button>
+          <div id="deck-mark-group" class="flex items-center gap-2">
+            <button onclick="markCard('review')" class="px-3.5 py-2.5 rounded-xl bg-warn-soft border border-warn-border text-warn text-xs md:text-sm font-semibold transition">Cần xem lại</button>
+            <button onclick="markCard('known')" class="px-3.5 py-2.5 rounded-xl bg-ok-soft border border-ok-border text-ok text-xs md:text-sm font-semibold transition">Đã nắm</button>
+          </div>
+          <button onclick="deckNext()" id="btn-d-next" class="px-4 py-2.5 rounded-xl bg-accent text-white text-xs md:text-sm font-semibold hover:bg-accent-dark transition">Tiếp theo →</button>
+        </div>
+        <p id="space-hint" class="hidden sm:block text-center text-[11px] text-sub">Phím tắt: <kbd class="px-1.5 py-0.5 rounded bg-card border border-line font-sans">Space</kbd> lật thẻ · <kbd class="px-1.5 py-0.5 rounded bg-card border border-line font-sans">←</kbd> <kbd class="px-1.5 py-0.5 rounded bg-card border border-line font-sans">→</kbd> chuyển thẻ.</p>
+      </div>
+    </section>
+
+    <!-- ============================================================= -->
+    <!-- TAB 3: CẨM NANG VIẾT (HỆ THỐNG HÓA, ĐÚNG PHẦN II 4,0Đ)        -->
+    <!-- ============================================================= -->
+    <section id="main-writing" class="hidden fade-in space-y-5">
+      <div class="pb-3 border-b border-line">
+        <h1 class="text-xl md:text-2xl font-bold text-ink tracking-tight">Cẩm nang Viết (Phần II · 4,0 điểm)</h1>
+        <p class="text-xs md:text-sm text-sub mt-0.5">Hướng dẫn từng bước, cấu trúc dàn ý, luận điểm mẫu và dẫn chứng thật cho bài văn ~600 chữ (không có ô soạn/chấm bài).</p>
+      </div>
+      <div id="writing-body" class="space-y-4"></div>
+    </section>
+
+  </main>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="max-w-6xl w-full mx-auto px-4 pt-6 pb-4 border-t border-line flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-sub">
+    <span>Văn 12 · Tự Ôn HK1 · SGK Kết nối tri thức 12 Tập 1 (tái bản) · Chuẩn 6,0 Đọc hiểu – 4,0 Viết</span>
+    <div id="reset-wrap">
+      <button onclick="showResetConfirm(true)" class="hover:text-warn underline underline-offset-2 transition">Đặt lại tiến độ</button>
+    </div>
+    <div id="reset-confirm" class="hidden flex items-center gap-2 bg-warn-soft border border-warn-border text-warn px-3 py-1 rounded-lg">
+      <span>Xóa toàn bộ tiến độ đã lưu?</span>
+      <button onclick="confirmReset()" class="font-bold underline">Đồng ý</button>
+      <button onclick="showResetConfirm(false)" class="text-sub hover:text-ink">Hủy</button>
+    </div>
+  </footer>
+
+  <!-- ===================== MOBILE BOTTOM NAV ===================== -->
+  <nav class="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-card border-t border-line flex justify-around items-center h-16 px-2">
+    <button onclick="switchMain('knowledge')" id="mnav-knowledge" class="flex flex-col items-center justify-center gap-0.5 flex-1 h-full text-[11px] font-semibold transition">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+      <span>Kiến thức</span>
+    </button>
+    <button onclick="switchMain('reading')" id="mnav-reading" class="flex flex-col items-center justify-center gap-0.5 flex-1 h-full text-[11px] font-medium transition">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-6a2 2 0 0 1 2-2m14 0V9a2 2 0 0 0-2-2M5 11V9a2 2 0 0 1 2-2m0 0V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v2M7 7h10"/></svg>
+      <span>Đọc hiểu</span>
+    </button>
+    <button onclick="switchMain('writing')" id="mnav-writing" class="flex flex-col items-center justify-center gap-0.5 flex-1 h-full text-[11px] font-medium transition">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-5m-1.414-9.414a2 2 0 1 1 2.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+      <span>Cẩm nang Viết</span>
+    </button>
+  </nav>
+
+  <!-- Inline Toast -->
+  <div id="toast" class="hidden fixed bottom-20 md:bottom-6 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-ink text-white text-xs font-medium shadow-lg"></div>
+
+  <script>
+    // =========================================================================
+    // 1. SAFE HTML ESCAPING & LOCALSTORAGE STATE
+    // =========================================================================
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    const STORE_KEY = 'van12_kntt_64_v1';
+    const DEFAULT_STATE = {
+      mainTab: 'knowledge',
+      kTab: 'matrix',
+      matrixSel: 'nb',
+      lensIdx: 0,
+      ironyOpen: {},
+      argFilter: 'all',
+      logicOpen: {},
+      deckFilter: 'all',
+      deckPos: {},
+      cardStatus: {},
+      quizPick: {},
+      kwPicked: {},     // { [cardKey]: [idx...] }
+      testMcq: {},      // { [deckId_qIdx]: oi }
+      testShort: {},    // { [deckId_sIdx]: string }
+      testCheck: {},    // { [deckId_sIdx_cIdx]: boolean }
+      bestScore: {},    // { [deckId]: number }
+      wOpen: { 0: true, 1: false, 2: false, 3: false, 4: false }
+    };
+
+    let state = loadState();
+    let activeDeckId = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORE_KEY);
+        return raw ? { ...DEFAULT_STATE, ...JSON.parse(raw) } : { ...DEFAULT_STATE };
+      } catch {
+        return { ...DEFAULT_STATE };
+      }
+    }
+    function saveState() {
+      try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch {}
+    }
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(window._t);
+      window._t = setTimeout(() => el.classList.add('hidden'), 1900);
+    }
+    function copyText(text, label) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); showToast(`Đã sao chép ${label || 'nội dung'}`); } catch { showToast('Không thể sao chép'); }
+      document.body.removeChild(ta);
+    }
+    function showResetConfirm(show) {
+      document.getElementById('reset-wrap').classList.toggle('hidden', show);
+      document.getElementById('reset-confirm').classList.toggle('hidden', !show);
+    }
+    function confirmReset() {
+      state = { ...DEFAULT_STATE };
+      activeDeckId = null;
+      saveState();
+      showResetConfirm(false);
+      updateHeaderChip();
+      switchMain('knowledge');
+      showToast('Đã đặt lại toàn bộ tiến độ');
+    }
+    function updateHeaderChip() {
+      const done = Object.keys(state.bestScore).length;
+      document.getElementById('header-progress-chip').textContent = `${done}/4 thể loại xong`;
+    }
+
+    // =========================================================================
+    // 2. DATA FOR KHO KIẾN THỨC
+    // =========================================================================
+    const MATRIX_BLOCKS = [
+      {
+        id: 'nb', label: 'Câu 1–2', sub: 'Nhận biết', pts: '2,0đ*', pct: 20, color: '#254E5A',
+        asks: 'Đề tài, ngôi kể, thể thơ, dấu hiệu nhận biết, nhân vật/chủ thể trữ tình, luận đề, điển cố, chi tiết nêu trực tiếp trong văn bản.',
+        barem: [
+          'Trả lời đúng tên yếu tố (VD: ngôi kể, thể thơ, luận đề).',
+          'Nếu đề hỏi kèm “dấu hiệu nhận biết” → phải trích đúng căn cứ ngoài lời thoại / số tiếng từng dòng.',
+          'Câu hỏi “theo tác giả / trong văn bản” → chép nguyên văn đúng cụm từ chứa ý.'
+        ]
+      },
+      {
+        id: 'th', label: 'Câu 3–4', sub: 'Thông hiểu', pts: '2,0đ*', pct: 20, color: '#386A78',
+        asks: 'Giải thích nghĩa từ/câu/chi tiết/nhan đề; chỉ ra và phân tích tác dụng BPTT; xác định phong cách (cổ điển/hiện thực/lãng mạn) kèm căn cứ; thao tác lập luận; quan hệ luận đề–luận điểm–lí lẽ–bằng chứng; nhận diện lỗi logic/câu mơ hồ.',
+        barem: [
+          'BPTT: (1) Gọi đúng tên + (2) trích từ ngữ + (3) tác dụng nghệ thuật + (4) tác dụng nội dung & tình cảm cụ thể.',
+          'Giải thích câu: giải nghĩa từ khóa/ẩn dụ + diễn đạt lại ý cả câu + chốt thông điệp.',
+          'Phong cách: nêu tên + chỉ ít nhất 2 căn cứ rõ từ ngữ liệu.'
+        ]
+      },
+      {
+        id: 'vd', label: 'Câu 5–6', sub: 'Vận dụng', pts: '2,0đ*', pct: 20, color: '#2F6F4E',
+        asks: 'Nhận xét thái độ/tư tưởng tác giả/giá trị nhận thức; đánh giá thông điệp; liên hệ – so sánh 2 đoạn trích; bày tỏ quan điểm đồng tình/không đồng tình kèm lí giải thuyết phục; rút bài học hành động (5–7 dòng).',
+        barem: [
+          'Câu quan điểm: khẳng định lập trường rõ (đồng tình/không/một phần) + 2 lí do sát đời sống + 1 hành động cụ thể.',
+          'Câu so sánh 2 đoạn trích: điểm giống (đề tài, tư tưởng) + điểm khác (hình ảnh, giọng điệu) + ý nghĩa chung.'
+        ]
+      },
+      {
+        id: 'write', label: 'Phần II · Viết', sub: 'Bài văn ~600 chữ', pts: '4,0đ', pct: 40, color: '#4A4E7A',
+        asks: '1 bài văn nghị luận (~600 chữ): so sánh/đánh giá 2 tác phẩm, nghị luận về vấn đề tuổi trẻ, vay mượn–cải biến–sáng tạo, hoặc phân tích 1 đoạn trích thơ/truyện.',
+        barem: [
+          'Đảm bảo cấu trúc MB–TB–KB & hình thức (0,25–0,5đ).',
+          'Xác định đúng vấn đề nghị luận (0,5đ).',
+          'Triển khai hệ thống luận điểm chặt chẽ, lí lẽ sắc, dẫn chứng xác thực & phản đề/mở rộng (2,5đ).',
+          'Chính tả, dùng từ, diễn đạt & Sáng tạo (0,5–0,75đ).'
+        ]
+      }
+    ];
+
+    const SGK_LESSONS = [
+      {
+        num: 'Bài 1 · tr. 9',
+        title: 'Khả năng lớn lao của tiểu thuyết',
+        tri: 'Tiểu thuyết hiện đại, Phong cách hiện thực, Nói mỉa & Nghịch ngữ.',
+        read: '<em>Xuân Tóc Đỏ cứu quốc</em> (Vũ Trọng Phụng), <em>Mùa lá rụng trong vườn</em> (Ma Văn Kháng — lưu ý: bản tái bản mới thay cho <em>Nỗi buồn chiến tranh</em>). Thực hành đọc: <em>Trên xuồng cứu nạn</em> (Y-an Ma-ten).',
+        tv: 'Thực hành Tiếng Việt (tr. 26): Nói mỉa & Nghịch ngữ.',
+        write: 'So sánh, đánh giá hai tác phẩm truyện.'
+      },
+      {
+        num: 'Bài 2 · tr. 40',
+        title: 'Những thế giới thơ',
+        tri: 'Biểu tượng, Yếu tố siêu thực trong thơ, Phong cách cổ điển, Phong cách lãng mạn.',
+        read: '<em>Cảm hoài</em> (Đặng Dung), <em>Tây Tiến</em> (Quang Dũng), <em>Đàn ghi ta của Lor-ca</em> (Thanh Thảo). Thực hành đọc: <em>Bài thơ số 28</em> (Ta-go).',
+        tv: 'Thực hành Tiếng Việt (tr. 51): Tác dụng biện pháp tu từ trong thơ (nhân hóa, ẩn dụ, điệp ngữ, đối).',
+        write: 'So sánh, đánh giá hai tác phẩm thơ.'
+      },
+      {
+        num: 'Bài 3 · tr. 62',
+        title: 'Lập luận trong văn bản nghị luận',
+        tri: 'Lập luận, 6 thao tác nghị luận, Lỗi logic, Lỗi câu mơ hồ.',
+        read: '<em>Nhìn về vốn văn hóa dân tộc</em> (Trần Đình Hượu), <em>Năng lực sáng tạo</em> (Phan Đình Diệu), <em>Mấy ý nghĩ về thơ</em> (Nguyễn Đình Thi). Thực hành đọc: <em>Cảm hứng và sáng tạo</em> (Nguyễn Trần Bạt).',
+        tv: 'Thực hành Tiếng Việt (tr. 78): Lỗi logic, lỗi câu mơ hồ và cách sửa.',
+        write: 'Nghị luận về một vấn đề liên quan đến tuổi trẻ (những hoài bão, ước mơ).'
+      },
+      {
+        num: 'Bài 4 · tr. 92',
+        title: 'Yếu tố kì ảo trong truyện kể',
+        tri: 'Truyện truyền kì, Yếu tố kì ảo kết hợp yếu tố thực, Ngôn ngữ truyện truyền kì.',
+        read: '<em>Hải khẩu linh từ – Đền thiêng cửa bể</em> (Đoàn Thị Điểm), <em>Muối của rừng</em> (Nguyễn Huy Thiệp). Thực hành đọc: <em>Bến trần gian</em> (Lưu Sơn Minh).',
+        tv: 'Thực hành Tiếng Việt (tr. 114): Nghệ thuật sử dụng điển cố.',
+        write: 'Nghị luận về việc vay mượn – cải biến – sáng tạo trong một tác phẩm văn học.'
+      }
+    ];
+
+    const POEM_PRESETS = {
+      me: {
+        name: 'Mẹ (Viễn Phương · 6 chữ)',
+        text: 'Mẹ nghèo như đóa hoa sen\nTháng năm âm thầm lặng lẽ\nGiọt máu hòa theo dòng lệ\nHương đời mẹ ướp cho con'
+      },
+      camhoai: {
+        name: 'Cảm hoài (Đặng Dung · TNBC)',
+        text: 'Thế sự du du nại lão hà\nVô cùng thiên địa nhập hàm ca\nThời lai đồ điếu thành công dị\nVận khứ anh hùng ẩm hận đa\nTrí chủ hữu hoài phù địa trục\nTẩy binh vô lộ vãn thiên hà\nQuốc thù vị báo đầu tiên bạch\nKỉ độ Long Tuyền đới nguyệt ma'
+      },
+      cadao: {
+        name: 'Ca dao (Lục bát 6–8)',
+        text: 'Công cha như núi Thái Sơn\nNghĩa mẹ như nước trong nguồn chảy ra\nMột lòng thờ mẹ kính cha\nCho tròn chữ hiếu mới là đạo con'
+      },
+      tudo: {
+        name: 'Khúc tình quê (Phụng Tú · Tự do)',
+        text: 'Sẽ một ngày về tắm lại ánh trăng quê\nThuở ngoại võng đưa chuyện Hằng Nga chú Cuội\nTóc hoa râm ghé thăm miền không tuổi\nLẫm chẫm những bước đầu đời hơi thở quê hương'
+      }
+    };
+
+    const LENS_MODES = [
+      {
+        title: 'Ngôi thứ nhất (“tôi”)',
+        who: 'Nhân vật trong truyện trực tiếp xưng “tôi” để kể.',
+        effect: 'Tăng tính chân thực, giàu cảm xúc chủ quan, dễ bộc lộ trực tiếp nội tâm.',
+        ex: '<em>Ga tàu tuổi thơ</em> (Vũ Thị Huyền Trang), <em>Vết thương</em> (Nguyễn Ngọc Tư).'
+      },
+      {
+        title: 'Ngôi thứ ba · Toàn tri',
+        who: 'Người kể giấu mình, biết rõ quá khứ, suy nghĩ của mọi nhân vật.',
+        effect: 'Bao quát toàn cảnh xã hội, phơi bày mâu thuẫn đa chiều khách quan.',
+        ex: '<em>Nàng Bua</em> (Nguyễn Huy Thiệp) — vừa nhìn dân bản, vừa thấy nỗi lòng của Bua.'
+      },
+      {
+        title: 'Ngôi thứ ba · Hạn tri',
+        who: 'Người kể giấu mình nhưng chỉ bám theo con mắt, nhận thức của MỘT nhân vật.',
+        effect: 'Tạo chiều sâu tâm lí, sự bất ngờ và đồng cảm sâu sắc với nhân vật đó.',
+        ex: '<em>Gọi con</em> (Bảo Ninh) — sự việc hiện lên chủ yếu qua cái nhìn của nhân vật <strong>Tân</strong>.'
+      },
+      {
+        title: 'Dịch chuyển điểm nhìn',
+        who: 'Điểm nhìn luân chuyển giữa các nhân vật khác nhau trong cùng truyện.',
+        effect: 'Phản ánh đối thoại đa giọng, sự khác biệt thế hệ và chiều sâu nhân sinh.',
+        ex: '<em>Mùa lá rụng trong vườn</em> (Ma Văn Kháng) — luân chuyển qua <strong>ông Bằng, Phượng, chị Hoài</strong>.'
+      }
+    ];
+
+    const IRONY_EXAMPLES = [
+      {
+        q: '“đức vua Xiêm đã lộ mặt rồng tất cả sự thịnh nộ... ở cái nước có hàng triệu con voi” (Số đỏ)',
+        tag: 'Nói mỉa',
+        note: 'Mâu thuẫn giữa giọng điệu trang nghiêm (“đức vua”, “mặt rồng”) với bối cảnh lố bịch, châm biếm sự kệch cỡm của nhân vật và xã hội.'
+      },
+      {
+        q: '“ông đã bao công trình mới cấy được từng ấy râu” (Đồng hào có ma)',
+        tag: 'Nói mỉa',
+        note: 'Dùng từ “công trình”, “cấy” mang sắc thái trang trọng để giễu cợt vẻ bề ngoài và bản chất lố lăng của quan lại.'
+      },
+      {
+        q: '“Hạnh phúc của một tang gia” (Số đỏ)',
+        tag: 'Nghịch ngữ',
+        note: 'Kết hợp 2 khái niệm mâu thuẫn bề mặt (“hạnh phúc” ↔ “tang gia”) trong cùng cụm từ → vạch trần sự giả dối, hám lợi của đám con cháu.'
+      },
+      {
+        q: '“ông nhà báo cấp tiến với xã hội và bảo thủ với gia đình” (Số đỏ)',
+        tag: 'Nghịch ngữ',
+        note: 'Đặt sát 2 tính từ trái ngược (“cấp tiến” ↔ “bảo thủ”) trên cùng một con người để lột tả bản chất hai mặt.'
+      }
+    ];
+
+    const ARG_SEGMENTS = [
+      { t: 'ld', text: 'Toàn cầu hóa đặt ra những thách thức lớn lao, đặc biệt với các quốc gia đang tìm cách gìn giữ bản sắc văn hóa trong thế giới phẳng. ' },
+      { t: 'lp', text: 'Thách thức đầu tiên, và cũng là sâu sắc nhất, chính là sự xâm nhập mạnh mẽ của các giá trị ngoại lai, làm lu mờ bản sắc dân tộc. ' },
+      { t: 'll', text: 'Trong kỷ nguyên kỹ thuật số, văn hóa không còn bị giới hạn bởi biên giới quốc gia. ' },
+      { t: 'bc', text: 'Chỉ cần một chiếc điện thoại thông minh kết nối internet, người trẻ có thể tiếp cận ngay lập tức với âm nhạc US-UK, phim ảnh Hàn Quốc, thời trang Nhật Bản, ẩm thực Trung Hoa, lối sống phương Tây... ' },
+      { t: 'll', text: 'Những sản phẩm ấy được sản xuất chuyên nghiệp nên dễ chinh phục giới trẻ, trong khi sản phẩm nội địa chưa có chiến lược lan tỏa hiện đại nên nhanh chóng bị lép vế.' }
+    ];
+
+    const LOGIC_CASES = [
+      {
+        bad: '“Là nhà thơ mới nhất trong các nhà Thơ mới, Vội vàng của Xuân Diệu như một bản tuyên ngôn về cách sống của cái tôi cá nhân.”',
+        kind: 'Lỗi logic: Lẫn lộn bình diện tác giả – tác phẩm',
+        why: 'Cụm “Là nhà thơ mới nhất...” chỉ nói về Xuân Diệu (tác giả), không thể gắn làm chủ ngữ cho “Vội vàng” (tác phẩm).',
+        fix: '“Là nhà thơ mới nhất trong các nhà Thơ mới, Xuân Diệu đã gửi gắm vào Vội vàng một bản tuyên ngôn về cách sống của cái tôi cá nhân.”'
+      },
+      {
+        bad: '“Sử dụng điện gió vừa bảo vệ được môi trường, vừa không tốn nhiên liệu như nhà máy nhiệt điện.”',
+        kind: 'Lỗi logic: Không cùng cấp độ / đồng đẳng',
+        why: 'Cặp quan hệ từ “vừa... vừa...” đòi hỏi hai vế song song cùng bình diện. “Không tốn nhiên liệu” thực chất là thuộc tính vận hành dẫn tới lợi ích “bảo vệ môi trường” (không ngang hàng).',
+        fix: '“Sử dụng điện gió không chỉ không tốn nhiên liệu như nhà máy nhiệt điện mà còn góp phần bảo vệ môi trường.”'
+      },
+      {
+        bad: '“Loan không thích nghệ thuật, vì cô ấy không biết làm thơ.”',
+        kind: 'Lỗi logic: Mâu thuẫn quan hệ nhân – quả',
+        why: '“Không biết làm thơ” không phải nguyên nhân tất yếu dẫn đến “không thích nghệ thuật”.',
+        fix: '“Loan không biết làm thơ nhưng cô ấy rất thích nghệ thuật.”'
+      },
+      {
+        bad: '“Các cảnh sát truy tìm tên tội phạm không để lại dấu vết.”',
+        kind: 'Câu mơ hồ: Cấu trúc quy chiếu',
+        why: 'Hiểu 1: Các cảnh sát truy tìm mà không để lại dấu vết. Hiểu 2: Tên tội phạm đã không để lại dấu vết nào.',
+        fix: '“Các cảnh sát truy tìm tên tội phạm vốn đã xóa sạch mọi dấu vết.”'
+      },
+      {
+        bad: '“Tôi đồng ý với những đánh giá về truyện ngắn của ông ấy.”',
+        kind: 'Câu mơ hồ: Cấu trúc ngữ pháp (“của ông ấy”)',
+        why: 'Hiểu 1: Những đánh giá DO ông ấy viết về truyện ngắn. Hiểu 2: Những đánh giá của người khác về truyện ngắn DO ông ấy sáng tác.',
+        fix: '“Tôi đồng ý với những đánh giá mà ông ấy viết về truyện ngắn.” (hoặc “...về những truyện ngắn do ông ấy sáng tác.”)'
+      }
+    ];
+
+    const FORMULA_6 = [
+      {
+        q: 'Câu 1–2 · Nhận biết (đề tài, ngôi kể, thể thơ, dấu hiệu)',
+        bad: 'Chỉ ghi “Ngôi thứ ba” hoặc đoán thể thơ bằng mắt mà không đếm tiếng.',
+        good: 'Nêu đúng tên + dẫn chứng dấu hiệu cụ thể (cách xưng hô ngoài lời thoại / số tiếng từng dòng).'
+      },
+      {
+        q: 'Câu 3 · Xác định phong cách & căn cứ nhận diện',
+        bad: 'Ghi mỗi chữ “Phong cách hiện thực” hoặc “Phong cách lãng mạn”.',
+        good: 'Ghi tên phong cách + 2 căn cứ rõ từ văn bản (giọng điệu, bút pháp, đối tượng miêu tả, hình ảnh).'
+      },
+      {
+        q: 'Câu 3–4 · Giải thích từ, câu văn hoặc nhan đề',
+        bad: 'Lặp lại nguyên văn câu hỏi bằng từ đồng nghĩa mơ hồ.',
+        good: 'Giải nghĩa từ khóa/ẩn dụ (nghĩa đen) → Diễn đạt lại ý cả câu (nghĩa bóng) → Chốt thông điệp.'
+      },
+      {
+        q: 'Câu 3–4 · Phân tích tác dụng BPTT (3 bước)',
+        bad: '“Giúp câu văn hay, sinh động, gợi hình gợi cảm.” (chấm tối đa 0,25đ).',
+        good: '(1) Gọi tên + trích từ ngữ → (2) Tác dụng nghệ thuật cụ thể → (3) Tác dụng nội dung & tình cảm tác giả.'
+      },
+      {
+        q: 'Câu 5 · So sánh 2 đoạn trích / Giá trị nhận thức',
+        bad: 'Kể tóm tắt lại nội dung từng đoạn rồi bỏ lửng.',
+        good: 'Nêu điểm giống (đề tài/tư tưởng) → Điểm khác (hình ảnh/giọng điệu) → Giá trị nhận thức gửi tới người đọc.'
+      },
+      {
+        q: 'Câu 6 · Đồng tình / Không đồng tình & Bài học (5–7 dòng)',
+        bad: 'Chỉ ghi “Em đồng tình vì đúng” hoặc hô khẩu hiệu “em sẽ cố gắng học tốt”.',
+        good: 'Dòng 1: Lập trường rõ → Dòng 2–4: 2 lí do sát đời sống → Dòng 5–6: 1 hành động cụ thể làm được ngay.'
+      }
+    ];
+
+    // =========================================================================
+    // 3. DATA FOR ĐỌC HIỂU (4 GENRES — MINI-TEST 6 CÂU / 6,0 ĐIỂM)
+    // =========================================================================
+    const DECKS = [
+      {
+        id: 'truyen',
+        title: 'Truyện ngắn & Tiểu thuyết',
+        sub: 'Ngôi kể, điểm nhìn, nói mỉa, nghịch ngữ, phong cách hiện thực',
+        icon: '<path stroke-linecap="round" stroke-linejoin="round" d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/>',
+        items: [
+          {
+            type: 'flip', tier: 'base', badge: 'Nhận biết · Nàng Bua',
+            q: 'Xác định ngôi kể và dấu hiệu nhận biết trong đoạn trích sau:',
+            excerpt: '“Ở Hua Tát có một người đàn bà đặc biệt là Lò Thị Bua. Đi ra đường không ai chào hỏi nàng. ‘Quỷ dùi đấy! Đừng gần nó!’ Các bà mẹ dặn con như thế.”',
+            tapWords: ['Lò Thị Bua', 'nàng', 'Quỷ dùi đấy!'], tapAns: [0, 1],
+            ans: '<strong>Ngôi thứ ba.</strong> Dấu hiệu: người kể chuyện giấu mình, không xưng “tôi”, gọi nhân vật là “Lò Thị Bua”, “nàng”.',
+            formula: 'Chỉ xét lời người kể nằm <strong>ngoài dấu ngoặc kép lời thoại</strong>. Luôn ghi đủ 2 vế: tên ngôi kể + dấu hiệu.'
+          },
+          {
+            type: 'quiz', tier: 'base', badge: 'Phản xạ nhanh',
+            q: 'Trong câu trích “Xuân Tóc Đỏ cứu quốc” (Số đỏ): “đức vua Xiêm đã lộ mặt rồng tất cả sự thịnh nộ...”, tác giả dùng phép tu từ nào?',
+            opts: ['Nói mỉa', 'Điển cố', 'Hoán dụ', 'Nhân hóa'], ans: 0,
+            exp: 'Mâu thuẫn giữa giọng điệu trang trọng (“đức vua”, “mặt rồng”) với bối cảnh lố bịch để giễu cợt, mỉa mai.'
+          },
+          {
+            type: 'flip', tier: 'base', badge: 'Thông hiểu · Lời yêu',
+            q: 'Phân tích tác dụng biện pháp liệt kê trong câu văn:',
+            excerpt: '“Trong lằn ranh nhớ của người Nhơn Thành chỉ có Nhí kéo tép rong, Nhí vớt bèo, Nhí chạy quắn trước ngọn roi cha mẹ nó, Nhí xin nước mắm thì kèo thêm tóp mỡ.”',
+            ans: 'Biện pháp <strong>liệt kê</strong> (kết hợp điệp từ “Nhí”) tạo nhịp điệu dồn dập, gợi kí ức sống động; nhấn mạnh tuổi thơ nghèo khó, lam lũ nhưng hồn nhiên của Nhí và sự xót xa của người kể.',
+            formula: '3 bước BPTT: (1) Tên + trích dẫn → (2) Nghệ thuật → (3) Nội dung & cảm xúc cụ thể.'
+          },
+          {
+            type: 'flip', tier: 'base', badge: 'Thông hiểu · Nàng Bua',
+            q: 'Vì sao chi tiết “hũ vàng bạc” làm lộ rõ bản chất của cộng đồng Hua Tát?',
+            excerpt: '“Bây giờ, cuộc họp của cánh đàn ông về Bua không còn cần nữa. Người ta lần lượt tìm đến nhà Bua để nhận con mình...”',
+            ans: 'Trước khi giàu, Bua bị khinh rẻ và đòi đuổi đi. Ngay khi đào được hũ vàng, cả bản quay sang nhận con và lấy lòng → phơi bày sự <strong>thực dụng, đạo đức giả</strong> của cộng đồng.',
+            formula: 'Với chi tiết tạo bước ngoặt: đặt thái độ <strong>trước ↔ sau</strong> cạnh nhau để rút ra thông điệp.'
+          },
+          {
+            type: 'quiz', tier: 'base', badge: 'Phản xạ nhanh',
+            q: 'Tên văn bản đọc MỚI trong Bài 1 SGK KNTT 12 Tập 1 (tái bản thay cho “Nỗi buồn chiến tranh”) là:',
+            opts: ['Chiếc thuyền ngoài xa', 'Mùa lá rụng trong vườn', 'Rừng xà nu', 'Vợ nhặt'], ans: 1,
+            exp: 'Bản tái bản mới học “Mùa lá rụng trong vườn” của Ma Văn Kháng.'
+          },
+          {
+            type: 'flip', tier: 'adv', badge: 'Nâng cao · Gọi con',
+            q: 'Phân biệt “người kể chuyện” và “điểm nhìn” trong đoạn trích Gọi con (Bảo Ninh):',
+            excerpt: '“Cái rương ấy, Tân chịu khó tha từ Hà Nội vào để rồi bỏ xó đấy... Tất cả những lá thư gói chung trong tờ báo cũ đều là của mẹ gửi cho em trai của Tân.”',
+            tapWords: ['Tân', 'bỏ xó đấy', 'của mẹ'], tapAns: [0],
+            ans: '<strong>Người kể chuyện:</strong> ngôi thứ ba (giấu mình). <strong>Điểm nhìn:</strong> đặt chủ yếu vào nhân vật <strong>Tân</strong> (sự việc và nỗi đau của mẹ hiện lên qua sự chứng kiến, suy ngẫm của Tân).',
+            formula: 'Người kể = người cầm mic · Điểm nhìn = ống kính máy quay đặt vào ai.'
+          },
+          {
+            type: 'flip', tier: 'adv', badge: 'Nâng cao · Nghịch ngữ',
+            q: 'Giải thích vì sao nhan đề “Hạnh phúc của một tang gia” (Số đỏ) lại là nghịch ngữ đặc sắc?',
+            excerpt: 'Đoạn trích Xuân Tóc Đỏ cứu quốc / Hạnh phúc của một tang gia (Vũ Trọng Phụng).',
+            ans: 'Ghép 2 khái niệm mâu thuẫn bề mặt (“hạnh phúc” ↔ “tang gia”) trong cùng cụm từ → gây ấn tượng mạnh, lột trần sự giả tạo, bất hiếu của đám con cháu nhà cụ cố Hồng.',
+            formula: 'Nghịch ngữ = cụm từ có yếu tố đối chọi bề mặt để nêu tính hai mặt hoặc phát lộ sự thật.'
+          },
+          {
+            type: 'quiz', tier: 'adv', badge: 'Phản xạ nhanh',
+            q: 'Trong “Mùa lá rụng trong vườn” (Ma Văn Kháng), điểm nhìn của truyện mang đặc điểm nào?',
+            opts: ['Chỉ duy nhất ngôi thứ nhất xưng tôi', 'Dịch chuyển linh hoạt qua ông Bằng, Phượng, chị Hoài', 'Chỉ có điểm nhìn của người hàng xóm', 'Không có điểm nhìn'], ans: 1,
+            exp: 'Sự dịch chuyển điểm nhìn giúp thể hiện rõ xung đột thế hệ và biến chuyển đạo đức trong gia đình.'
+          },
+          {
+            type: 'flip', tier: 'adv', badge: 'Vận dụng · Vết thương',
+            q: 'Câu 6: Bài học ý nghĩa nhất rút ra từ bi kịch người anh trong “Vết thương” (Nguyễn Ngọc Tư) là gì?',
+            excerpt: 'Anh luôn ám ảnh khiếm khuyết trên mắt Phúc và nghĩ chỉ cần kiếm tiền làm mắt giả là đủ, mà không nhận ra điều Phúc cần là sự chấp nhận nguyên vẹn.',
+            ans: 'Yêu thương đích thực không phải là cố xóa bỏ khiếm khuyết của người khác theo ý mình, mà là <strong>trân trọng và đồng hành với con người thật của họ</strong>.',
+            formula: 'Câu 6 (5–7 dòng): Nêu bài học → 2 lí do sát đời sống → 1 việc làm cụ thể.'
+          }
+        ],
+        test: {
+          mcq: [
+            { q: 'Văn bản đọc chính trong Bài 1 SGK KNTT 12 Tập 1 tái bản gồm:', opts: ['Xuân Tóc Đỏ cứu quốc & Mùa lá rụng trong vườn', 'Xuân Tóc Đỏ cứu quốc & Nỗi buồn chiến tranh', 'Tắt đèn & Số đỏ', 'Chí Phèo & Lão Hạc'], ans: 0, exp: 'Lưu ý bản tái bản đã thay bằng Mùa lá rụng trong vườn (Ma Văn Kháng).' },
+            { q: 'Cụm từ “ông nhà báo cấp tiến với xã hội và bảo thủ với gia đình” là:', opts: ['So sánh', 'Nghịch ngữ', 'Điển cố', 'Hoán dụ'], ans: 1, exp: 'Ghép 2 tính từ trái ngược trên cùng 1 chủ thể.' },
+            { q: 'Khi người kể ngôi 3 chỉ đi sâu vào suy nghĩ của duy nhất 1 nhân vật, đó là điểm nhìn:', opts: ['Toàn tri', 'Hạn tri', 'Trực tiếp', 'Tự do'], ans: 1, exp: 'Hạn tri = giới hạn trong nhận thức của 1 nhân vật.' },
+            { q: 'Hỏi “Ngôi kể và dấu hiệu nhận biết”, cách viết nào ăn trọn điểm?', opts: ['Ngôi thứ ba', 'Giấu mình', 'Ngôi thứ ba. Dấu hiệu: người kể giấu mình, gọi tên nhân vật là Bua, nàng', 'Truyện kể về nàng Bua'], ans: 2, exp: 'Đủ tên ngôi + dấu hiệu cụ thể ngoài lời thoại.' }
+          ],
+          short: [
+            { q: 'Câu 5 (1,0đ): Nêu sự khác nhau cơ bản giữa “nói mỉa” và “nghịch ngữ” theo SGK tr. 26.', ans: 'Nói mỉa là mục đích/thái độ châm biếm ngầm ẩn qua đối lập hiển ngôn – hàm ngôn; nghịch ngữ là cụm từ kết hợp yếu tố đối chọi bề mặt để nêu tính hai mặt.', checks: ['Nêu rõ nói mỉa là thái độ/mục đích hàm ẩn (0,5đ)', 'Nêu rõ nghịch ngữ là cụm từ có yếu tố đối chọi bề mặt (0,5đ)'] },
+            { q: 'Câu 6 (1,0đ): Từ thái độ dân bản Hua Tát với nàng Bua, em rút ra bài học gì về cách ứng xử trước người khác biệt?', ans: 'Không phán xét người khác chỉ qua định kiến hay tiền bạc; hãy giữ cái nhìn bao dung, lắng nghe và tôn trọng sự khác biệt.', checks: ['Nêu rõ bài học tôn trọng/không định kiến (0,5đ)', 'Có 1 hành động cụ thể trong học đường/đời sống (0,5đ)'] }
+          ]
+        }
+      },
+      {
+        id: 'tho',
+        title: 'Thơ & Biểu tượng',
+        sub: 'Thể thơ, chủ thể trữ tình, biểu tượng, yếu tố siêu thực, phong cách cổ điển & lãng mạn',
+        icon: '<path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/>',
+        items: [
+          {
+            type: 'flip', tier: 'base', badge: 'Nhận biết · Mẹ (VP)',
+            q: 'Xác định thể thơ và dấu hiệu nhận biết của đoạn thơ sau:',
+            excerpt: '“Mẹ nghèo như đóa hoa sen\nTháng năm âm thầm lặng lẽ\nGiọt máu hòa theo dòng lệ\nHương đời mẹ ướp cho con”',
+            ans: '<strong>Thể thơ 6 chữ (lục ngôn).</strong> Dấu hiệu: cả 4 dòng đều gồm đúng 6 tiếng, gieo vần linh hoạt.',
+            formula: 'Luôn <strong>đếm tiếng từng dòng</strong> (dùng Bộ đếm tiếng ở tab Kho kiến thức nếu phân vân).'
+          },
+          {
+            type: 'quiz', tier: 'base', badge: 'Phản xạ nhanh',
+            q: 'Bài thơ “Cảm hoài” (Đặng Dung) được viết theo thể thơ và phong cách nào?',
+            opts: ['Tự do · Hiện thực', 'Thất ngôn bát cú Đường luật · Cổ điển', 'Lục bát · Lãng mạn', '5 chữ · Siêu thực'], ans: 1,
+            exp: '8 câu × 7 tiếng, niêm luật chặt chẽ, sử dụng điển cố/ước lệ — đặc trưng phong cách cổ điển.'
+          },
+          {
+            type: 'flip', tier: 'base', badge: 'Thông hiểu · Thu',
+            q: 'Phân tích tác dụng của từ láy “dập dềnh” trong bài thơ Thu (Nguyễn Trọng Hoàn):',
+            excerpt: '“Vườn chín thơm hồng, bưởi / Hương dập dềnh bay xa.”',
+            tapWords: ['Hương', 'dập dềnh', 'bay xa'], tapAns: [1],
+            ans: 'Gợi chuyển động lan tỏa từng đợt nhẹ nhàng, tràn đầy của hương thu trong không gian; tăng nhạc điệu và thể hiện cảm xúc say sưa, ngỡ ngàng trước vẻ đẹp mùa thu.',
+            formula: 'Từ láy: Nghĩa gợi hình/gợi thanh → Nhạc điệu → Cảm xúc.'
+          },
+          {
+            type: 'flip', tier: 'base', badge: 'Thông hiểu · Khúc tình quê',
+            q: 'Xác định sự vận động cảm xúc trong bài Khúc tình quê (Phụng Tú):',
+            excerpt: 'Từ “Sẽ một ngày về tắm lại ánh trăng quê” → “Về rưng rưng hít lại chút tanh nồng...” → “Thân dẫu phố mà tình thênh thang đồng nội”.',
+            ans: 'Từ <strong>khao khát, nhớ nhung</strong> kí ức tuổi thơ → <strong>bồi hồi, rưng rưng xúc động</strong> → <strong>khẳng định tình yêu cội nguồn</strong> bền chặt dù sống nơi phố thị.',
+            formula: 'Vận động cảm xúc luôn đi theo 3 mốc: Đầu bài → Giữa bài → Cuối bài.'
+          },
+          {
+            type: 'quiz', tier: 'base', badge: 'Phản xạ nhanh',
+            q: 'Đặc trưng nổi bật của yếu tố “siêu thực” trong “Đàn ghi ta của Lor-ca” (Thanh Thảo) là:',
+            opts: ['Miêu tả chính xác lịch sử', 'Hình ảnh kì lạ theo logic vô thức, trộn chiêm bao và tỉnh thức', 'Tuân thủ chặt niêm luật Đường luật', 'Không có hình ảnh'], ans: 1,
+            exp: 'Ví dụ: “những tiếng đàn bọt nước”, “giọt nước mắt vầng trăng”.'
+          },
+          {
+            type: 'flip', tier: 'adv', badge: 'Nâng cao · Tây Tiến',
+            q: 'Phân tích chất lãng mạn và bi tráng trong đoạn thơ Tây Tiến (Quang Dũng):',
+            excerpt: '“Rải rác biên cương mồ viễn xứ / Chiến trường đi chẳng tiếc đời xanh / Áo bào thay chiếu anh về đất / Sông Mã gầm lên khúc độc hành”',
+            ans: 'Chất <strong>bi</strong>: sự hi sinh mất mát (“mồ viễn xứ”). Chất <strong>tráng</strong>: lí tưởng “chẳng tiếc đời xanh”, mĩ hóa cái chết bằng “áo bào thay chiếu” và tiếng sông Mã tiễn đưa.',
+            formula: 'Thơ lãng mạn cách mạng: nhìn thẳng hiện thực gian khổ nhưng nâng lên bằng vẻ đẹp lí tưởng.'
+          },
+          {
+            type: 'quiz', tier: 'adv', badge: 'Phản xạ nhanh',
+            q: 'Điểm khác nhau giữa “biểu tượng” và “hình ảnh tả thực” trong thơ là:',
+            opts: ['Biểu tượng có thêm tầng nghĩa khái quát, trừu tượng vượt ngoài nghĩa đen', 'Biểu tượng luôn dài hơn', 'Tả thực không có trong thơ', 'Giống hệt nhau'], ans: 0,
+            exp: 'Biểu tượng = 1 hình ảnh cụ thể gợi liên tưởng triết lí sâu xa.'
+          },
+          {
+            type: 'flip', tier: 'adv', badge: 'Vận dụng · Đề 18',
+            q: 'So sánh điểm tương đồng giữa “Biển là Tổ quốc” và “Đất Nước” (Nguyễn Khoa Điềm):',
+            excerpt: '“Biển là ta, biển là Tổ quốc” ↔ “Đất Nước là máu xương của mình / Phải biết gắn bó và san sẻ”.',
+            ans: 'Cả hai đều xem Tổ quốc là phần máu thịt thiêng liêng gắn chặt với mỗi người dân; khơi dậy ý thức đoàn kết và trách nhiệm hóa thân bảo vệ đất nước.',
+            formula: 'So sánh 2 đoạn: Điểm giống → Điểm khác riêng → Ý nghĩa chung.'
+          }
+        ],
+        test: {
+          mcq: [
+            { q: 'Khổ thơ “Mẹ nghèo như đóa hoa sen...” (Đề 9) là thể thơ:', opts: ['5 chữ', '6 chữ', '7 chữ', 'Lục bát'], ans: 1, exp: 'Cả 4 dòng đều 6 tiếng.' },
+            { q: 'Tác phẩm nào thuộc Bài 2 SGK KNTT 12 Tập 1?', opts: ['Cảm hoài, Tây Tiến, Đàn ghi ta của Lor-ca', 'Việt Bắc, Đất Nước', 'Sóng, Đàn ghi ta của Lor-ca', 'Mùa lá rụng trong vườn'], ans: 0, exp: 'Thực hành đọc: Bài thơ số 28 (Ta-go).' },
+            { q: 'Phong cách “cổ điển” thường có đặc điểm:', opts: ['Đề cao cái tôi vô thức', 'Tuân thủ chuẩn mực, ước lệ, trang trọng', 'Ngôn ngữ đường phố', 'Không có vần'], ans: 1, exp: 'Tiêu biểu: Cảm hoài (Đặng Dung).' },
+            { q: 'Bài thơ “Khúc tình quê” (Phụng Tú) thuộc thể thơ:', opts: ['Thất ngôn', 'Lục bát', 'Song thất lục bát', 'Tự do'], ans: 3, exp: 'Số tiếng các dòng dài ngắn linh hoạt (9–10–9–11).' }
+          ],
+          short: [
+            { q: 'Câu 5 (1,0đ): Giải thích ngắn gọn ý nghĩa 2 dòng thơ: “Khi con thành đóa hoa thơm / Đời mẹ lắt lay chiếc bóng” (Viễn Phương).', ans: 'Khi con khôn lớn, thành đạt (“đóa hoa thơm”) cũng là lúc mẹ già yếu, cô đơn (“lắt lay chiếc bóng”) → nỗi xót xa trước sự hi sinh thầm lặng của mẹ.', checks: ['Giải nghĩa “đóa hoa thơm” và “chiếc bóng” (0,5đ)', 'Chốt được cảm xúc/thông điệp biết ơn (0,5đ)'] },
+            { q: 'Câu 6 (1,0đ): Nêu 1 hành động cụ thể em làm được để thể hiện lòng biết ơn cha mẹ/cội nguồn.', ans: 'Dành thời gian trò chuyện hỏi thăm mỗi ngày, phụ giúp việc nhà và nỗ lực học tập để cha mẹ yên tâm.', checks: ['Gắn đúng chủ đề gia đình/cội nguồn (0,5đ)', 'Hành động cụ thể, không hô khẩu hiệu (0,5đ)'] }
+          ]
+        }
+      },
+      {
+        id: 'nghiluan',
+        title: 'Văn bản Nghị luận',
+        sub: 'Luận đề, luận điểm, 6 thao tác, lỗi logic & câu mơ hồ (SGK tr. 62–78)',
+        icon: '<path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>',
+        items: [
+          {
+            type: 'flip', tier: 'base', badge: 'Nhận biết · Đề 19',
+            q: 'Xác định luận đề của đoạn trích về cơ hội (George Matthew Adams):',
+            excerpt: '“Cơ hội luôn hiện hữu xung quanh chúng ta nhưng thường núp dưới cái bóng rủi ro hoặc thất bại tạm thời. [...] Khi biết tận dụng cơ hội nhỏ nhất thì những cơ hội lớn sẽ đến với bạn một cách tự nhiên.”',
+            ans: '<strong>Luận đề:</strong> Cách nhận diện và nắm bắt cơ hội để đạt thành công.',
+            formula: 'Luận đề chỉ có 1 — là vấn đề chung bao trùm TOÀN BÀI.'
+          },
+          {
+            type: 'quiz', tier: 'base', badge: 'Phản xạ nhanh',
+            q: 'Chi tiết “Thomas Edison thử nghiệm hơn 1.000 vật liệu để làm bóng đèn điện đầu tiên” (Đề 24) thuộc yếu tố:',
+            opts: ['Luận đề', 'Luận điểm', 'Lí lẽ', 'Bằng chứng'], ans: 3,
+            exp: 'Tên người thật, số liệu thật, sự việc kiểm chứng được luôn là Bằng chứng.'
+          },
+          {
+            type: 'flip', tier: 'base', badge: 'Thông hiểu · Đề 25',
+            q: 'Nhận xét sự phù hợp giữa nhan đề “Học cách lắng nghe” và nội dung bài viết:',
+            excerpt: 'Văn bản nêu định nghĩa lắng nghe → vai trò hoàn thiện bản thân → phẩm chất người biết lắng nghe → phê phán thói chỉ nói về mình.',
+            ans: 'Hoàn toàn phù hợp và nhất quán. Nhan đề nêu trực diện vấn đề; mọi luận điểm trong bài đều triển khai xoay quanh ý nghĩa và cách rèn luyện lắng nghe.',
+            formula: 'Khẳng định mức độ phù hợp → chỉ 2 ý khớp → chốt vai trò định hướng.'
+          },
+          {
+            type: 'quiz', tier: 'base', badge: 'Phản xạ nhanh',
+            q: 'Câu SGK tr. 78: “Loan không thích nghệ thuật, vì cô ấy không biết làm thơ.” mắc lỗi gì?',
+            opts: ['Câu mơ hồ', 'Lỗi logic (quan hệ nhân–quả sai)', 'Lỗi dùng sai điển cố', 'Không có lỗi'], ans: 1,
+            exp: 'Không biết làm thơ không phải nguyên nhân tất yếu dẫn đến không thích nghệ thuật.'
+          },
+          {
+            type: 'flip', tier: 'adv', badge: 'Nâng cao · Đề 30',
+            q: 'Vì sao câu kết của Nguyễn Hiến Lê lại là câu phản đề mẫu mực?',
+            excerpt: '“Người có nghị lực có đủ ba đức tính: có sáng kiến, biết quyết định và hành động đắc lực. [...] Tuy nhiên ba đức ấy nên vừa phải, nếu quá mức thì lại có hại cho nghị lực.”',
+            tapWords: ['Tuy nhiên', 'nên vừa phải', 'có hại cho nghị lực'], tapAns: [0, 1],
+            ans: 'Đặt giới hạn hợp lí cho vấn đề để lập luận khách quan, đa chiều — tránh cực đoan hóa phẩm chất tốt thành bảo thủ hoặc liều lĩnh.',
+            formula: 'Phản đề hay nhất thường mở đầu bằng “Tuy nhiên, cần phân biệt...” / “Song nếu quá mức...”'
+          },
+          {
+            type: 'quiz', tier: 'adv', badge: 'Phản xạ nhanh',
+            q: 'Câu SGK tr. 78: “Tôi đồng ý với những đánh giá về truyện ngắn của ông ấy.” là lỗi gì?',
+            opts: ['Lỗi câu mơ hồ do cấu trúc “của ông ấy”', 'Lỗi chính tả', 'Lỗi lặp từ', 'Lỗi lẫn lộn bình diện'], ans: 0,
+            exp: 'Có thể hiểu là đánh giá DO ông ấy viết, hoặc truyện ngắn DO ông ấy sáng tác.'
+          },
+          {
+            type: 'flip', tier: 'adv', badge: 'Vận dụng · Đề 23',
+            q: 'Câu 6: Nếu bổ sung “thách thức thứ tư” cho bài Toàn cầu hóa & bảo tồn văn hóa, em nêu điều gì?',
+            excerpt: 'Tác giả đã nêu 3 thách thức: (1) giá trị ngoại lai, (2) truyền thông/MXH, (3) đứt gãy thế hệ.',
+            ans: 'Có thể bổ sung: <strong>sự thương mại hóa, biến dạng di sản</strong> (làm mất giá trị gốc để chạy theo du lịch/lợi nhuận) hoặc <strong>tâm lí sính ngoại</strong>. Lí giải rõ 2 ý gắn thực tế.',
+            formula: 'Câu mở rộng: Nêu ý mới KHÔNG trùng bài gốc + lí giải thuyết phục.'
+          }
+        ],
+        test: {
+          mcq: [
+            { q: 'Nhóm 3 thao tác “trực tiếp thuyết phục” trong văn bản nghị luận gồm:', opts: ['Chứng minh, Bình luận, Bác bỏ', 'Giải thích, Phân tích, So sánh', 'Tự sự, Miêu tả, Biểu cảm', 'Ẩn dụ, Hoán dụ, So sánh'], ans: 0, exp: '3 thao tác làm rõ vấn đề: Giải thích, Phân tích, So sánh.' },
+            { q: '“Là nhà thơ mới nhất trong các nhà Thơ mới, Vội vàng của Xuân Diệu...” mắc lỗi:', opts: ['Lẫn lộn bình diện tác giả – tác phẩm', 'Câu mơ hồ', 'Lỗi dùng sai thành ngữ', 'Không có lỗi'], ans: 0, exp: 'Tác giả và tác phẩm không cùng 1 chủ ngữ “là nhà thơ”.' },
+            { q: 'Trong bài văn Đề 23, “sự đứt gãy truyền thừa giữa các thế hệ” là:', opts: ['Luận điểm', 'Bằng chứng', 'Điển cố', 'Lỗi mơ hồ'], ans: 0, exp: 'Là 1 trong 3 ý lớn chứng minh luận đề chung.' },
+            { q: '“Các cảnh sát truy tìm tên tội phạm không để lại dấu vết” là lỗi:', opts: ['Câu mơ hồ do quy chiếu', 'Lỗi logic nhân quả', 'Lỗi không cùng cấp độ', 'Không lỗi'], ans: 0, exp: 'Không rõ ai là người không để lại dấu vết.' }
+          ],
+          short: [
+            { q: 'Câu 5 (1,0đ): Sửa câu sau cho hết lỗi logic: “Sử dụng điện gió vừa bảo vệ được môi trường, vừa không tốn nhiên liệu như nhà máy nhiệt điện.”', ans: '“Sử dụng điện gió không chỉ không tốn nhiên liệu như nhà máy nhiệt điện mà còn góp phần bảo vệ môi trường.”', checks: ['Đặt lại đúng trật tự/cặp từ nối (0,5đ)', 'Câu sửa mượt, không mâu thuẫn cấp độ (0,5đ)'] },
+            { q: 'Câu 6 (1,0đ): Vì sao trong đời sống, người trẻ cần “bớt đi một chút cái tôi” để lắng nghe? (2 lí do + 1 hành động).', ans: 'Vì giúp hiểu góc nhìn người khác và tránh xung đột vô ích. Hành động: nghe hết ý đối phương trước khi phản biện.', checks: ['Nêu đủ 2 lí do hợp lí (0,5đ)', 'Có 1 hành động cụ thể (0,5đ)'] }
+          ]
+        }
+      },
+      {
+        id: 'kiao',
+        title: 'Yếu tố kì ảo & Điển cố',
+        sub: 'Truyện truyền kì, Kì – Quái – Thực, điển cố (SGK tr. 92–114)',
+        icon: '<path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/>',
+        items: [
+          {
+            type: 'flip', tier: 'base', badge: 'Nhận biết · Đề 6',
+            q: 'Chỉ ra yếu tố kì ảo trong truyện “Chiếc tù và bị bỏ quên” (Nguyễn Huy Thiệp):',
+            excerpt: '“Mao cầm tù và rúc thử một hồi. Thật kỳ lạ! Khi tiếng tù và vừa mới cất, những con sâu đen trên cây tự dưng quằn quại rồi rơi xuống đất.”',
+            ans: 'Yếu tố kì ảo: <strong>chiếc tù và cũ gắn sợi dây bạc từ xương cụ tổ</strong> cất tiếng làm toàn bộ nạn sâu đen quằn quại rơi xuống đất.',
+            formula: 'Chỉ đích danh chi tiết siêu nhiên vượt ngoài quy luật đời thực.'
+          },
+          {
+            type: 'quiz', tier: 'base', badge: 'Phản xạ nhanh',
+            q: 'Theo SGK KNTT 12 tr. 114, cụm “bồng môn, tiêu thất” trong “Đền thiêng cửa bể” hay “Hoa Quả Sơn” trong “Muối của rừng” là:',
+            opts: ['Nói mỉa', 'Điển cố (điển tích)', 'Câu mơ hồ', 'Nghịch ngữ'], ans: 1,
+            exp: 'Câu chuyện đời xưa hoặc chữ sách trước được dẫn ngắn gọn (2–3 chữ) để biểu đạt thông điệp.'
+          },
+          {
+            type: 'flip', tier: 'base', badge: 'Thông hiểu · Đề 6',
+            q: 'Phân tích câu: “Tiếng súng thưa thớt trên rừng khiến lòng chàng như lửa đốt” (Đề 6).',
+            excerpt: 'Đoạn trích Chiếc tù và bị bỏ quên (Nguyễn Huy Thiệp).',
+            ans: 'Xét chặt theo SGK KNTT 12: đây là <strong>sự đối lập/tương phản</strong> giữa cảnh bên ngoài (“thưa thớt”) và tâm trạng bên trong (“như lửa đốt”), kết hợp <strong>so sánh</strong> để nhấn mạnh nỗi lo lắng tột độ cho cha.',
+            formula: 'Lưu ý: một số đề ôn gọi là nghịch ngữ, nhưng giải thích đúng bản chất tương phản + so sánh sẽ chắc điểm nhất.'
+          },
+          {
+            type: 'quiz', tier: 'base', badge: 'Phản xạ nhanh',
+            q: 'Trong truyện truyền kì, “ba cõi không gian” thường gặp gồm:',
+            opts: ['Nhà trường, gia đình, xã hội', 'Thần tiên, trần gian, âm phủ', 'Quá khứ, hiện tại, tương lai', 'Miền núi, đồng bằng, biển'], ans: 1,
+            exp: 'Cốt truyện tuyến tính nhân quả, kết hợp yếu tố kì – quái với yếu tố thực.'
+          },
+          {
+            type: 'flip', tier: 'adv', badge: 'Nâng cao · Muối của rừng',
+            q: 'Ý nghĩa của việc Nguyễn Huy Thiệp lồng điển cố “Hoa Quả Sơn, Thủy Liêm Động” vào truyện ngắn hiện đại:',
+            excerpt: 'Văn bản đọc Bài 4 — Muối của rừng (Nguyễn Huy Thiệp).',
+            ans: 'Tạo liên tưởng văn hóa giàu sức gợi, nâng cảnh rừng núi đời thường thành không gian vừa kì ảo vừa nhân văn — nơi con người đối thoại với thiên nhiên.',
+            formula: 'Điển cố: Nghĩa gốc văn hóa → Liên tưởng trong ngữ cảnh mới → Giá trị hàm súc.'
+          },
+          {
+            type: 'flip', tier: 'adv', badge: 'Vận dụng · Đề 6',
+            q: 'Câu 6: Bài học từ sự tương phản giữa vẻ xấu xí và sức mạnh bên trong của chiếc tù và (5–7 dòng):',
+            excerpt: '“Chiếc tù và ấy trông cũng bình thường... Thậm chí còn như xấu xí, tiếng kêu cũng chẳng to hơn.”',
+            ans: 'Đừng đánh giá giá trị con người hay truyền thống chỉ qua vẻ ngoài hào nhoáng. Sức mạnh thật sự nằm ở tri thức, đạo đức và cội nguồn bên trong. Bản thân em cần trân trọng lời dạy của gia đình, thầy cô thay vì chỉ chạy theo hình thức.',
+            formula: 'Đủ 3 phần: Bài học → 2 lí do → Hành động thực tế.'
+          }
+        ],
+        test: {
+          mcq: [
+            { q: 'Tác dụng chính của nghệ thuật sử dụng điển cố là:', opts: ['Giúp câu văn dài dòng hơn', 'Giúp lời văn hàm súc, trang nhã, giàu liên tưởng văn hóa', 'Thay thế cốt truyện', 'Tránh phải viết mở bài'], ans: 1, exp: 'Ít chữ nhưng gợi cả câu chuyện/tư tưởng phía sau.' },
+            { q: 'Trong lưới “Kì – Quái – Thực”, yếu tố “Thực” trong truyện truyền kì là:', opts: ['Phép thuật bay lên trời', 'Mốc thời gian, địa danh lịch sử, sinh hoạt đời thường', 'Ma quỷ hiện hình', 'Cây biết nói'], ans: 1, exp: 'Kì = kì lạ siêu phàm; Quái = quái dị ma quỷ; Thực = mốc lịch sử đời thường.' },
+            { q: 'Tác phẩm chính thuộc Bài 4 SGK KNTT 12 Tập 1 gồm:', opts: ['Đền thiêng cửa bể & Muối của rừng', 'Tây Tiến & Cảm hoài', 'Xuân Tóc Đỏ cứu quốc', 'Nhìn về vốn văn hóa dân tộc'], ans: 0, exp: 'Thực hành đọc: Bến trần gian (Lưu Sơn Minh).' },
+            { q: 'Mục đích đưa yếu tố kì ảo vào truyện ngắn hiện đại (như Đề 6, Đề 1) là:', opts: ['Khuyên người đọc mê tín', 'Soi chiếu sâu sắc bản chất con người và đời sống hiện thực', 'Kéo dài trang giấy', 'Tạo cảm giác sợ hãi đơn thuần'], ans: 1, exp: 'Kì ảo luôn là lăng kính nghệ thuật hướng về hiện thực.' }
+          ],
+          short: [
+            { q: 'Câu 5 (1,0đ): Nêu sự khác nhau ngắn gọn giữa yếu tố “Kì” và “Quái” trong truyện truyền kì.', ans: '“Kì” là sự kì lạ, siêu phàm, kì diệu (gắn thần linh, phép màu); “Quái” là sự quái dị, rùng rợn, khác thường (gắn ma quỷ, điềm dữ).', checks: ['Nêu đúng nghĩa “Kì” (0,5đ)', 'Nêu đúng nghĩa “Quái” (0,5đ)'] },
+            { q: 'Câu 6 (1,0đ): Vì sao không nên đánh giá một con người hay truyền thống chỉ qua vẻ bề ngoài?', ans: 'Vì hình thức có thể đánh lừa hoặc cũ kĩ theo thời gian; giá trị bền vững nằm ở năng lực, nhân cách và chiều sâu văn hóa bên trong.', checks: ['Chỉ mặt hạn chế của nhìn hình thức (0,5đ)', 'Khẳng định giá trị cốt lõi bên trong (0,5đ)'] }
+          ]
+        }
+      }
+    ];
+
+    // =========================================================================
+    // 4. DATA FOR CẨM NANG VIẾT (PHẦN II · 4,0Đ)
+    // =========================================================================
+    const WRITING_GUIDES = [
+      {
+        title: 'Dạng 1 (Bài 1 &amp; 2 SGK): So sánh, đánh giá 2 tác phẩm truyện hoặc 2 tác phẩm thơ',
+        tag: '4,0đ · ~600 chữ',
+        content: `
+          <ol class="list-decimal pl-5 space-y-1.5 text-xs md:text-sm text-ink leading-relaxed">
+            <li><strong>Mở bài:</strong> Giới thiệu ngắn gọn 2 tác giả, 2 tác phẩm và nêu mục đích/luận điểm so sánh.</li>
+            <li><strong>Khái quát chung:</strong> Hoàn cảnh ra đời, đề tài, vị trí từng tác phẩm (mỗi bài 2–3 câu).</li>
+            <li><strong>So sánh song song (không tách làm 2 bài rời rạc!):</strong>
+              <ul class="list-disc pl-5 mt-1 text-sub space-y-0.5">
+                <li><em>Điểm giống:</em> cùng đề tài, tư tưởng nhân đạo hoặc cảm hứng yêu nước.</li>
+                <li><em>Điểm khác:</em> đối chiếu từng cặp tiêu chí (ngôi kể/điểm nhìn/chi tiết với truyện; thể thơ/hình ảnh/giọng điệu với thơ).</li>
+              </ul>
+            </li>
+            <li><strong>Lí giải nguyên nhân khác biệt:</strong> bối cảnh lịch sử, phong cách sáng tác riêng của mỗi tác giả.</li>
+            <li><strong>Đánh giá &amp; Kết bài:</strong> Khẳng định giá trị đóng góp của cả hai và rút ra thông điệp cho người đọc.</li>
+          </ol>`
+      },
+      {
+        title: 'Dạng 2 (Bài 3 SGK): Nghị luận về một vấn đề liên quan đến tuổi trẻ',
+        tag: '4,0đ · ~600 chữ',
+        content: `
+          <div class="space-y-3 text-xs md:text-sm text-ink">
+            <p><strong>Khung 5 bước:</strong> (1) Mở bài nêu lập trường → (2) Giải thích thẳng nghĩa từ khóa (không viết ẩn dụ mơ hồ) → (3) Phân tích 2 luận điểm lớn + <strong>bằng chứng người thật/số liệu thật</strong> → (4) <strong>Đoạn Phản đề / Mở rộng</strong> (nêu giới hạn hợp lí tránh một chiều) → (5) Giải pháp thật &amp; Kết bài.</p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-xs">
+              <div class="p-3 rounded-lg bg-paper border border-line"><strong>1. Ước mơ &amp; Kiên trì (Đề 19, 24, 27):</strong> Cơ hội ẩn dưới thất bại tạm thời. <em>Bằng chứng:</em> Thomas Edison (>1.000 vật liệu), Bill Gates (Microsoft), Reinhold Messner (14 đỉnh >8.000m).</div>
+              <div class="p-3 rounded-lg bg-paper border border-line"><strong>2. Tự lập &amp; Trách nhiệm (Đề 11, 13, 14):</strong> Phê phán lối sống thụ động, ỷ lại; dám chịu trách nhiệm với lựa chọn và cộng đồng.</div>
+              <div class="p-3 rounded-lg bg-paper border border-line"><strong>3. Lòng trắc ẩn &amp; Lắng nghe (Đề 7, 17, 25):</strong> Hạ cái tôi để thấu hiểu. <em>Bằng chứng:</em> Thanh niên xung kích cứu hộ mưa lũ, bộ đội biên phòng Cửa Phá.</div>
+              <div class="p-3 rounded-lg bg-paper border border-line"><strong>4. Giữ gìn bản sắc văn hóa (Đề 23):</strong> Hội nhập số nhưng không đánh mất gốc rễ dân tộc, đưa tinh hoa Việt lên mạng xã hội hiện đại.</div>
+            </div>
+          </div>`
+      },
+      {
+        title: 'Dạng 3 (Bài 4 SGK): Nghị luận về việc vay mượn – cải biến – sáng tạo trong tác phẩm văn học',
+        tag: '4,0đ · ~600 chữ',
+        content: `
+          <ol class="list-decimal pl-5 space-y-1.5 text-xs md:text-sm text-ink leading-relaxed">
+            <li><strong>Mở bài:</strong> Giới thiệu tác phẩm và khía cạnh vay mượn (điển cố, cốt truyện dân gian, hình tượng quen thuộc).</li>
+            <li><strong>Nguồn gốc yếu tố vay mượn:</strong> chỉ rõ chi tiết gốc lấy từ đâu (VD: <em>Hoa Quả Sơn, Thủy Liêm Động</em> trong <em>Muối của rừng</em>; cốt truyện truyền thuyết trong <em>Hải khẩu linh từ</em>).</li>
+            <li><strong>Sự cải biến &amp; sáng tạo mới:</strong> nhà văn đã thay đổi bối cảnh, ý nghĩa hay giọng điệu như thế nào?</li>
+            <li><strong>Đánh giá hiệu quả:</strong> tạo chiều sâu văn hóa, đối thoại giữa truyền thống và hiện đại, khẳng định dấu ấn riêng của tác giả.</li>
+            <li><strong>Kết bài:</strong> Khẳng định quy luật sáng tạo nghệ thuật luôn kế thừa và làm mới.</li>
+          </ol>`
+      },
+      {
+        title: 'Dạng 4 (Hay ra trường TP.HCM): Phân tích, đánh giá nội dung &amp; nghệ thuật 1 đoạn trích (~600 chữ)',
+        tag: '4,0đ · ~600 chữ',
+        content: `
+          <div class="space-y-2 text-xs md:text-sm text-ink">
+            <p>Áp dụng trực tiếp cho các đề: <em>Dòng sông hoa đỏ</em> (Đề 19), <em>Mùa thu cho con</em> (Đề 20), <em>Tháng năm của bà</em> (Đề 21), <em>Đứa con đầu lòng</em> (Đề 29):</p>
+            <ol class="list-decimal pl-5 space-y-1 text-sub">
+              <li><strong class="text-ink">Mở bài:</strong> Giới thiệu tác giả, tác phẩm, vị trí và chủ đề đoạn trích.</li>
+              <li><strong class="text-ink">Thân bài 1 (Nội dung):</strong> Tách 2–3 luận điểm rõ (cảm xúc/hình tượng nhân vật → ý nghĩa tư tưởng). Luôn trích thơ/văn làm bằng chứng.</li>
+              <li><strong class="text-ink">Thân bài 2 (Nghệ thuật):</strong> Nhận xét thể thơ/ngôi kể/điểm nhìn, hình ảnh, BPTT tiêu biểu, nhịp điệu, ngôn ngữ.</li>
+              <li><strong class="text-ink">Kết bài:</strong> Khái quát giá trị tác phẩm và dư âm cảm xúc.</li>
+            </ol>
+          </div>`
+      },
+      {
+        title: 'Dự phòng: Nếu đề trường theo khung 4–6 có câu Đoạn văn ~200 chữ (2,0 điểm)',
+        tag: 'Hộp thu gọn',
+        content: `
+          <div class="p-3.5 rounded-xl bg-warn-soft/60 border border-warn-border text-xs md:text-sm text-ink space-y-1.5">
+            <p><strong>4 quy tắc vàng:</strong> (1) Chỉ viết <strong>1 đoạn duy nhất</strong>, lùi đầu dòng 1 lần, tuyệt đối không xuống dòng · (2) Độ dài an toàn: <strong>150–250 chữ</strong> · (3) Khung 5 câu: Mở → Giải thích ngắn → Bàn luận + 1 dẫn chứng thật → Phản đề ngắn → Bài học hành động · (4) Dùng đúng từ khóa của đề bài ở câu đầu và câu cuối.</p>
+          </div>`
+      }
+    ];
+
+    // =========================================================================
+    // 5. NAVIGATION
+    // =========================================================================
+    function switchMain(tab) {
+      state.mainTab = tab;
+      saveState();
+      ['knowledge', 'reading', 'writing'].forEach(t => {
+        document.getElementById(`main-${t}`).classList.toggle('hidden', t !== tab);
+        document.getElementById(`dnav-${t}`).className = t === tab
+          ? 'h-full px-4 text-sm font-semibold border-b-2 border-accent text-accent transition flex items-center gap-2'
+          : 'h-full px-4 text-sm font-medium border-b-2 border-transparent text-sub hover:text-ink transition flex items-center gap-2';
+        document.getElementById(`mnav-${t}`).className = t === tab
+          ? 'flex flex-col items-center justify-center gap-0.5 flex-1 h-full text-[11px] font-semibold text-accent transition'
+          : 'flex flex-col items-center justify-center gap-0.5 flex-1 h-full text-[11px] font-medium text-sub transition';
+      });
+      if (tab === 'knowledge') renderKTab();
+      if (tab === 'reading') { if (activeDeckId) renderActiveDeck(); else renderReadingMenu(); }
+      if (tab === 'writing') renderWritingTab();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // =========================================================================
+    // 6. RENDER TAB 1: KHO KIẾN THỨC
+    // =========================================================================
+    function switchKTab(tab) {
+      state.kTab = tab;
+      saveState();
+      renderKTab();
+    }
+    function renderKTab() {
+      ['matrix', 'sgk', 'lab', 'formula'].forEach(t => {
+        document.getElementById(`ktab-${t}`).className = t === state.kTab
+          ? 'ktab-btn px-3.5 py-2 rounded-xl text-xs md:text-sm font-semibold whitespace-nowrap border border-accent bg-accent text-white transition'
+          : 'ktab-btn px-3.5 py-2 rounded-xl text-xs md:text-sm font-medium whitespace-nowrap border border-line bg-card text-sub hover:text-ink transition';
+      });
+      const el = document.getElementById('k-body');
+      if (state.kTab === 'matrix') el.innerHTML = renderMatrixSubTab();
+      if (state.kTab === 'sgk') el.innerHTML = renderSgkSubTab();
+      if (state.kTab === 'lab') { el.innerHTML = renderLabSubTab(); runPoemCounter(); }
+      if (state.kTab === 'formula') el.innerHTML = renderFormulaSubTab();
+    }
+
+    function renderMatrixSubTab() {
+      const sel = MATRIX_BLOCKS.find(b => b.id === state.matrixSel) || MATRIX_BLOCKS[0];
+      return `
+        <div class="bg-card border border-line rounded-card p-5 soft-shadow space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="text-base font-bold text-ink">Thanh điểm tương tác: Đọc hiểu 6,0đ (6 câu) | Viết 4,0đ (~600 chữ)</h2>
+              <p class="text-xs text-sub mt-0.5">Bấm vào từng khối màu để xem yêu cầu và barem ý cần có.</p>
+            </div>
+            <span class="px-2.5 py-1 rounded-full bg-accent-soft text-accent text-xs font-semibold">Chuẩn 6 – 4</span>
+          </div>
+
+          <div class="space-y-1.5">
+            <div class="flex justify-between text-[11px] font-semibold text-sub px-0.5">
+              <span>← PHẦN I: ĐỌC HIỂU (6,0 điểm · 6 câu)</span>
+              <span>PHẦN II: VIẾT (4,0 điểm) →</span>
+            </div>
+            <div class="flex w-full h-14 rounded-xl overflow-hidden border border-line">
+              ${MATRIX_BLOCKS.map(b => `
+                <button onclick="state.matrixSel='${b.id}';saveState();renderKTab()" style="width:${b.pct}%;background:${b.color}"
+                  class="h-full flex flex-col items-center justify-center text-white border-r border-white/25 last:border-r-0 transition ${b.id === sel.id ? 'ring-2 ring-inset ring-white opacity-100' : 'opacity-80 hover:opacity-100'}">
+                  <span class="text-xs font-bold leading-none">${b.pts}</span>
+                  <span class="text-[10px] opacity-90 mt-1 hidden sm:inline">${b.label}</span>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="p-4 rounded-xl bg-paper border border-line space-y-2.5">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-md bg-accent text-white text-xs font-semibold">${sel.label}</span>
+              <span class="text-sm font-bold text-ink">${sel.sub} (${sel.pts})</span>
+            </div>
+            <p class="text-xs md:text-sm text-ink leading-relaxed"><strong>Yêu cầu hay hỏi:</strong> ${sel.asks}</p>
+            <ul class="list-disc pl-5 space-y-1 text-xs md:text-sm text-sub">
+              ${sel.barem.map(x => `<li>${x}</li>`).join('')}
+            </ul>
+          </div>
+
+          <div class="p-3.5 rounded-xl bg-adv-soft border border-adv-border text-xs text-sub leading-relaxed">
+            <strong class="text-adv">*Lưu ý minh bạch về phân bổ điểm:</strong> Tổng Phần I là 6,0 điểm (6 câu), nhưng tỉ trọng từng câu có thể dao động nhẹ giữa các trường tại TP.HCM (ví dụ: <strong>1,0đ × 6 câu</strong>, hoặc <strong>0,5 + 0,5 + 1,0 + 1,0 + 1,5 + 1,5</strong>). Một số đề kiểm tra khác có thể áp khung 5–5 hoặc khung TNTHPT 4–6.
+          </div>
+        </div>
+      `;
+    }
+
+    function renderSgkSubTab() {
+      return `
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          ${SGK_LESSONS.map(l => `
+            <div class="bg-card border border-line rounded-card p-5 soft-shadow space-y-2.5 text-xs md:text-sm">
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-2.5 py-0.5 rounded-full bg-accent-soft text-accent text-xs font-semibold">${l.num}</span>
+              </div>
+              <h3 class="text-base font-bold text-ink">${l.title}</h3>
+              <p class="text-sub"><strong class="text-ink">Tri thức:</strong> ${l.tri}</p>
+              <p class="text-sub"><strong class="text-ink">Văn bản đọc:</strong> ${l.read}</p>
+              <p class="text-sub"><strong class="text-ink">Tiếng Việt:</strong> ${l.tv}</p>
+              <p class="text-sub"><strong class="text-ink">Phần Viết:</strong> ${l.write}</p>
+            </div>
+          `).join('')}
+        </div>
+
+        <p class="text-xs text-sub italic bg-card border border-line rounded-xl px-4 py-2.5">
+          Ghi chú: SGK Tập 1 có <strong>Bài 5: Tiếng cười của hài kịch</strong> (<em>Nhân vật quan trọng, Giấu của, Cẩn thận hão</em>), nhưng được lược bỏ khỏi phạm vi ôn theo giới hạn đề kiểm tra.
+        </p>
+
+        <!-- Bảng đối sánh 3 Phong cách -->
+        <div class="bg-card border border-line rounded-card p-5 soft-shadow overflow-x-auto space-y-3">
+          <h2 class="text-base font-bold text-ink">Bảng đối sánh 3 Phong cách sáng tác (Ôn tập HK1 · tr. 158 SGK)</h2>
+          <table class="w-full text-left text-xs md:text-sm border-collapse min-w-[600px]">
+            <thead class="bg-paper text-sub">
+              <tr>
+                <th class="p-3 border-b border-line">Tiêu chí</th>
+                <th class="p-3 border-b border-line text-accent">Cổ điển</th>
+                <th class="p-3 border-b border-line text-accent">Hiện thực</th>
+                <th class="p-3 border-b border-line text-accent">Lãng mạn</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-line text-ink">
+              <tr>
+                <td class="p-3 font-semibold text-sub">Quan niệm</td>
+                <td class="p-3">Tôn trọng trật tự, lí tưởng hài hòa, chuẩn mực đạo đức.</td>
+                <td class="p-3">Phản ánh chân thực đời sống, vạch trần mâu thuẫn xã hội.</td>
+                <td class="p-3">Đề cao cảm xúc, trí tưởng tượng, cái tôi cá nhân tự do.</td>
+              </tr>
+              <tr>
+                <td class="p-3 font-semibold text-sub">Đặc trưng</td>
+                <td class="p-3">Tính quy phạm, ước lệ, điển cố, niêm luật chặt chẽ.</td>
+                <td class="p-3">Chi tiết sắc nét, giọng điệu khách quan hoặc trào phúng.</td>
+                <td class="p-3">Hình ảnh phóng khoáng, bay bổng, giàu nhạc điệu &amp; đối lập.</td>
+              </tr>
+              <tr>
+                <td class="p-3 font-semibold text-sub">Tiêu biểu</td>
+                <td class="p-3 italic">Cảm hoài (Đặng Dung)</td>
+                <td class="p-3 italic">Xuân Tóc Đỏ cứu quốc, Mùa lá rụng trong vườn</td>
+                <td class="p-3 italic">Tây Tiến (Quang Dũng), Thơ mới</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    function renderLabSubTab() {
+      const lm = LENS_MODES[state.lensIdx] || LENS_MODES[0];
+      const af = state.argFilter;
+      const clsMap = { ld: 'hl-1', lp: 'hl-2', ll: 'hl-3', bc: 'hl-4' };
+      return `
+        <!-- 1. Bộ đếm tiếng Thể thơ (Sanitized!) -->
+        <div class="bg-card border border-line rounded-card p-5 soft-shadow space-y-3">
+          <h2 class="text-base font-bold text-ink">1. Bộ đếm tiếng xác định Thể thơ</h2>
+          <div class="flex flex-wrap gap-2">
+            ${Object.entries(POEM_PRESETS).map(([k, v]) => `
+              <button onclick="loadPoemPreset('${k}')" class="px-2.5 py-1.5 rounded-lg bg-paper border border-line hover:border-accent text-xs font-semibold text-ink transition">${v.name}</button>
+            `).join('')}
+          </div>
+          <textarea id="poem-input" oninput="runPoemCounter()" rows="4" class="w-full p-3 rounded-xl bg-paper border border-line text-xs md:text-sm focus:bg-card focus:outline-none focus:border-accent">${escapeHtml(POEM_PRESETS.me.text)}</textarea>
+          <div id="poem-output" class="space-y-2"></div>
+        </div>
+
+        <!-- 2. Sơ đồ Ống kính Người kể <-> Điểm nhìn -->
+        <div class="bg-card border border-line rounded-card p-5 soft-shadow space-y-3">
+          <h2 class="text-base font-bold text-ink">2. Sơ đồ Ống kính: Người kể chuyện ↔ Điểm nhìn</h2>
+          <div class="flex flex-wrap gap-2">
+            ${LENS_MODES.map((m, i) => `
+              <button onclick="state.lensIdx=${i};saveState();renderKTab()" class="px-3 py-1.5 rounded-lg text-xs font-semibold border transition ${i === state.lensIdx ? 'bg-accent text-white border-accent' : 'bg-paper text-sub border-line hover:text-ink'}">${m.title}</button>
+            `).join('')}
+          </div>
+          <div class="p-4 rounded-xl bg-paper border border-line text-xs md:text-sm space-y-1.5">
+            <p><strong class="text-accent">Ai kể / Nhìn qua ai:</strong> ${lm.who}</p>
+            <p><strong class="text-ink">Tác dụng:</strong> ${lm.effect}</p>
+            <p class="text-sub"><strong>Ví dụ chuẩn:</strong> ${lm.ex}</p>
+          </div>
+        </div>
+
+        <!-- 3. Phân biệt Nói mỉa vs Nghịch ngữ -->
+        <div class="bg-card border border-line rounded-card p-5 soft-shadow space-y-3">
+          <h2 class="text-base font-bold text-ink">3. Phân biệt chuẩn SGK: Nói mỉa vs Nghịch ngữ (tr. 26)</h2>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs md:text-sm">
+            <div class="p-3.5 rounded-xl bg-paper border border-line">
+              <div class="font-bold text-accent mb-1">Nói mỉa (mục đích / thái độ)</div>
+              <p class="text-sub">Thái độ mỉa mai, phủ định ngầm ẩn qua đối lập giữa hiển ngôn và hàm ngôn hoặc mâu thuẫn lời nói với ngữ cảnh.</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-paper border border-line">
+              <div class="font-bold text-accent mb-1">Nghịch ngữ (phương tiện cụm từ)</div>
+              <p class="text-sub">Cụm từ gây ấn tượng mạnh, kết hợp các yếu tố đối chọi/phi lí bề mặt để nêu tính hai mặt hoặc phát lộ sự thật.</p>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            ${IRONY_EXAMPLES.map((ex, i) => `
+              <div class="p-3.5 rounded-xl bg-paper border border-line space-y-1.5 text-xs">
+                <div class="italic text-ink">${ex.q}</div>
+                <button onclick="state.ironyOpen[${i}]=!state.ironyOpen[${i}];saveState();renderKTab()" class="font-semibold text-accent hover:underline">${state.ironyOpen[i] ? '▾ Ẩn phân tích' : '▸ Soi phân tích'}</button>
+                ${state.ironyOpen[i] ? `<div class="pt-1.5 border-t border-line text-sub"><strong class="text-ok">${ex.tag}:</strong> ${ex.note}</div>` : ''}
+              </div>
+            `).join('')}
+          </div>
+          <div class="p-3.5 rounded-xl bg-warn-soft border border-warn-border text-xs text-warn leading-relaxed">
+            <strong>Lưu ý về câu Đề 6 PDF:</strong> <em>“Tiếng súng thưa thớt trên rừng khiến lòng chàng như lửa đốt”</em> — xét chặt theo SGK KNTT 12, đây là <strong>sự đối lập/tương phản giữa cảnh bên ngoài và tâm trạng bên trong</strong> kết hợp <strong>so sánh (“như lửa đốt”)</strong>, không phải cụm từ nghịch ngữ điển hình (dù một số đề tham khảo gọi là nghịch ngữ). Nắm cả hai để làm bài chắc chắn nhất.
+          </div>
+        </div>
+
+        <!-- 4. Giải phẫu 4 tầng Nghị luận & 6 thao tác -->
+        <div class="bg-card border border-line rounded-card p-5 soft-shadow space-y-3">
+          <h2 class="text-base font-bold text-ink">4. Giải phẫu 4 tầng Nghị luận &amp; 6 Thao tác (SGK tr. 62–63)</h2>
+          <div class="flex flex-wrap gap-1.5">
+            ${[['all','Hiện tất cả'], ['ld','Luận đề'], ['lp','Luận điểm'], ['ll','Lí lẽ'], ['bc','Bằng chứng']].map(([k, lb]) => `
+              <button onclick="state.argFilter='${k}';saveState();renderKTab()" class="px-2.5 py-1 rounded-lg text-xs font-semibold border transition ${af === k ? 'bg-accent text-white border-accent' : 'bg-paper text-sub border-line'}">${lb}</button>
+            `).join('')}
+          </div>
+          <div class="p-4 rounded-xl bg-paper border border-line text-xs md:text-sm leading-[1.9]">
+            ${ARG_SEGMENTS.map(s => `<span class="${af === 'all' || af === s.t ? clsMap[s.t] : 'hl-dim'}">${s.text}</span>`).join('')}
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+            <div class="p-3 rounded-lg bg-accent-soft/60 border border-accent/20"><strong class="text-accent">Nhóm 1 · Trực tiếp thuyết phục:</strong> Chứng minh, Bình luận, Bác bỏ.</div>
+            <div class="p-3 rounded-lg bg-ok-soft border border-ok-border"><strong class="text-ok">Nhóm 2 · Làm rõ vấn đề:</strong> Giải thích, Phân tích, So sánh.</div>
+          </div>
+        </div>
+
+        <!-- 5. Máy bắt lỗi Logic & Câu mơ hồ -->
+        <div class="bg-card border border-line rounded-card p-5 soft-shadow space-y-3">
+          <h2 class="text-base font-bold text-ink">5. Máy bắt lỗi Logic &amp; Câu mơ hồ (5 ví dụ thật SGK tr. 78)</h2>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            ${LOGIC_CASES.map((c, idx) => `
+              <div class="p-4 rounded-xl bg-paper border border-line space-y-2 text-xs">
+                <p class="font-medium text-ink text-xs md:text-sm">${idx + 1}. ${c.bad}</p>
+                <button onclick="state.logicOpen[${idx}]=!state.logicOpen[${idx}];saveState();renderKTab()" class="font-semibold text-accent hover:underline">${state.logicOpen[idx] ? '▾ Ẩn lời giải' : '▸ Soi lỗi &amp; cách sửa'}</button>
+                ${state.logicOpen[idx] ? `
+                  <div class="pt-2 border-t border-line space-y-1">
+                    <div class="font-bold text-warn">${c.kind}</div>
+                    <p class="text-sub">${c.why}</p>
+                    <p class="text-ok"><strong>Sửa chuẩn:</strong> ${c.fix}</p>
+                  </div>` : ''}
+              </div>
+            `).join('')}
+          </div>
+        </div>
+
+        <!-- 6. Điển cố, Truyền kì & Kì ảo -->
+        <div class="bg-card border border-line rounded-card p-5 soft-shadow space-y-3 text-xs md:text-sm">
+          <h2 class="text-base font-bold text-ink">6. Điển cố, Truyện truyền kì &amp; Yếu tố kì ảo (SGK tr. 92–114)</h2>
+          <p class="text-sub"><strong>Định nghĩa chuẩn SGK:</strong> <em>Điển cố</em> là câu chuyện đời xưa, câu chữ trong sách đời trước được dẫn lại ngắn gọn (thường 2–3 chữ) để biểu đạt thông tin/thông điệp. <em>Điển tích</em> có hàm nghĩa tương đương, đều gọi là <strong>điển</strong>. Ví dụ SGK: <em>bồng môn, tiêu thất</em> (<em>Đền thiêng cửa bể</em>); <em>Hoa Quả Sơn, Thủy Liêm Động</em> (<em>Muối của rừng</em>).</p>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5 text-xs">
+            <div class="p-3 rounded-xl bg-paper border border-line"><strong class="text-accent">Kì:</strong> Kì lạ, siêu phàm, phép màu.</div>
+            <div class="p-3 rounded-xl bg-paper border border-line"><strong class="text-warn">Quái:</strong> Quái dị, ma quỷ, rùng rợn.</div>
+            <div class="p-3 rounded-xl bg-paper border border-line"><strong class="text-ok">Thực:</strong> Mốc lịch sử, đời thường.</div>
+          </div>
+          <p class="text-xs text-sub"><strong>Đặc trưng truyền kì:</strong> cốt truyện tuyến tính nhân quả · 3 nhóm nhân vật · không gian 3 cõi · thời gian thực–kì ảo · ngôn ngữ biền văn, vận văn, khoa trương, điển cố.</p>
+        </div>
+
+        <!-- 7. Biểu tượng, Siêu thực & Biểu đồ Venn -->
+        <div class="bg-card border border-line rounded-card p-5 soft-shadow space-y-3">
+          <h2 class="text-base font-bold text-ink">7. Biểu tượng, Siêu thực &amp; Biểu đồ Venn so sánh 2 đoạn trích (Đề 18)</h2>
+          <p class="text-xs text-sub"><strong>Biểu tượng</strong> ≠ hình ảnh tả thực (mang thêm tầng nghĩa khái quát trừu tượng). <strong>Siêu thực</strong> = hình ảnh kì lạ theo logic vô thức, lối viết tự động, trộn chiêm bao – tỉnh thức (SGK tr. 40).</p>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs md:text-sm">
+            <div class="p-4 rounded-xl bg-paper border border-line">
+              <div class="font-bold text-accent mb-1">Biển là Tổ quốc</div>
+              <p class="text-sub">Cảm xúc biển đảo thời sự, giọt muối mặn, triệu người siết tay giữ chủ quyền hòa bình.</p>
+            </div>
+            <div class="p-4 rounded-xl bg-ok-soft border border-ok-border text-center flex flex-col justify-center">
+              <div class="font-bold text-ok text-[11px] uppercase mb-1">Điểm giao nhau (Giống)</div>
+              <p class="text-ink font-medium">Tổ quốc là máu thịt thiêng liêng; trách nhiệm gắn bó và hóa thân bảo vệ đất nước.</p>
+            </div>
+            <div class="p-4 rounded-xl bg-paper border border-line">
+              <div class="font-bold text-accent mb-1">Đất Nước (Nguyễn Khoa Điềm)</div>
+              <p class="text-sub">Chiều sâu truyền thống văn hóa, lịch sử dân tộc, sự tiếp nối qua nhiều thế hệ.</p>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function loadPoemPreset(key) {
+      document.getElementById('poem-input').value = POEM_PRESETS[key].text;
+      runPoemCounter();
+    }
+    function runPoemCounter() {
+      const inp = document.getElementById('poem-input');
+      const out = document.getElementById('poem-output');
+      if (!inp || !out) return;
+      const lines = inp.value.split('\n').map(l => l.trim()).filter(Boolean);
+      if (!lines.length) { out.innerHTML = ''; return; }
+      const counts = lines.map(l => l.split(/\s+/).filter(Boolean).length);
+      let conclusion = 'Thơ tự do';
+      let note = 'Số tiếng các dòng không đều nhau — dấu hiệu nhận biết thể thơ tự do.';
+      const allEqual = counts.every(c => c === counts[0]);
+      if (allEqual && counts[0] === 7 && lines.length === 8) {
+        conclusion = 'Thất ngôn bát cú Đường luật';
+        note = '8 câu đều 7 tiếng.';
+      } else if (allEqual && [4, 5, 6, 7, 8].includes(counts[0])) {
+        conclusion = `Thơ ${counts[0]} chữ`;
+        note = `Tất cả ${lines.length} dòng đều có đúng ${counts[0]} tiếng.`;
+      } else if (counts.length >= 2 && counts.every((c, i) => c === (i % 2 === 0 ? 6 : 8))) {
+        conclusion = 'Lục bát';
+        note = 'Xen kẽ đều đặn 6 tiếng – 8 tiếng.';
+      } else if (counts.length >= 4 && counts.every((c, i) => c === [7, 7, 6, 8][i % 4])) {
+        conclusion = 'Song thất lục bát';
+        note = 'Lặp lại theo cụm 4 dòng: 7 – 7 – 6 – 8 tiếng.';
+      }
+      out.innerHTML = `
+        <div class="rounded-xl bg-paper border border-line p-3.5 space-y-1.5">
+          ${lines.map((l, i) => `
+            <div class="flex items-center justify-between gap-3 text-xs md:text-sm border-b border-line/60 last:border-b-0 pb-1.5 last:pb-0">
+              <span class="text-ink">${escapeHtml(l)}</span>
+              <span class="px-2 py-0.5 rounded bg-accent-soft text-accent font-bold text-xs shrink-0">${counts[i]} tiếng</span>
+            </div>
+          `).join('')}
+        </div>
+        <div class="p-3 rounded-xl bg-ok-soft border border-ok-border text-xs text-ok">
+          <strong>Kết luận: ${escapeHtml(conclusion)}.</strong> ${escapeHtml(note)}
+        </div>`;
+    }
+
+    function renderFormulaSubTab() {
+      return `
+        <div class="space-y-3">
+          ${FORMULA_6.map(f => `
+            <div class="bg-card border border-line rounded-card p-4 soft-shadow space-y-2.5">
+              <h3 class="text-sm md:text-base font-bold text-ink">${f.q}</h3>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs md:text-sm">
+                <div class="p-3 rounded-xl bg-warn-soft/50 border border-warn-border">
+                  <div class="text-[10px] font-bold uppercase text-warn mb-1">Dễ mất điểm</div>
+                  <p class="text-ink">${f.bad}</p>
+                </div>
+                <div class="p-3 rounded-xl bg-ok-soft/50 border border-ok-border">
+                  <div class="text-[10px] font-bold uppercase text-ok mb-1">Ăn trọn điểm</div>
+                  <p class="text-ink">${f.good}</p>
+                </div>
+              </div>
+            </div>
+          `).join('')}
+        </div>`;
+    }
+
+    // =========================================================================
+    // 7. RENDER TAB 2: ĐỌC HIỂU (4 CHUYÊN ĐỀ, MINI-TEST 6 CÂU / 6,0Đ)
+    // =========================================================================
+    function renderReadingMenu() {
+      document.getElementById('reading-menu').classList.remove('hidden');
+      document.getElementById('reading-deck').classList.add('hidden');
+      document.getElementById('reading-grid').innerHTML = DECKS.map(d => {
+        const known = d.items.filter((_, i) => state.cardStatus[`${d.id}_${i}`] === 'known').length;
+        const pct = Math.round((known / d.items.length) * 100);
+        const best = state.bestScore[d.id];
+        return `
+          <button onclick="openDeck('${d.id}')" class="text-left bg-card border border-line hover:border-accent rounded-card p-5 soft-shadow transition flex flex-col justify-between gap-4 group">
+            <div class="flex items-start gap-3.5">
+              <div class="w-10 h-10 rounded-xl bg-accent-soft text-accent flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">${d.icon}</svg>
+              </div>
+              <div class="space-y-1 flex-1">
+                <div class="flex items-center justify-between gap-2">
+                  <h2 class="text-base font-bold text-ink group-hover:text-accent transition">${d.title}</h2>
+                  ${best !== undefined ? `<span class="px-2 py-0.5 rounded-full bg-ok-soft text-ok text-[11px] font-semibold shrink-0">Cao nhất: ${best.toFixed(1).replace('.', ',')}/6đ</span>` : ''}
+                </div>
+                <p class="text-xs text-sub leading-relaxed">${d.sub}</p>
+              </div>
+            </div>
+            <div class="space-y-1.5">
+              <div class="flex justify-between text-[11px] text-sub">
+                <span>${d.items.length} thẻ &amp; đố nhanh + Mini-test 6 câu</span>
+                <span>${known}/${d.items.length} đã nắm</span>
+              </div>
+              <div class="w-full h-1.5 bg-paper rounded-full overflow-hidden">
+                <div class="h-full ${best !== undefined ? 'bg-ok' : 'bg-accent'} rounded-full transition-all" style="width:${pct}%"></div>
+              </div>
+            </div>
+          </button>`;
+      }).join('');
+    }
+
+    function openDeck(id) { activeDeckId = id; state.deckFilter = 'all'; saveState(); renderActiveDeck(); }
+    function backToReadingMenu() { activeDeckId = null; renderReadingMenu(); }
+    function setDeckFilter(f) { state.deckFilter = f; state.deckPos[activeDeckId] = 0; saveState(); renderActiveDeck(); }
+    function getFilteredIdxs(deck) {
+      return state.deckFilter === 'all'
+        ? deck.items.map((_, i) => i)
+        : deck.items.map((it, i) => it.tier === state.deckFilter ? i : -1).filter(i => i >= 0);
+    }
+    function openMiniTest() {
+      const deck = DECKS.find(d => d.id === activeDeckId);
+      state.deckPos[activeDeckId] = getFilteredIdxs(deck).length;
+      saveState(); renderActiveDeck();
+    }
+    function deckPrev() {
+      const p = state.deckPos[activeDeckId] || 0;
+      if (p > 0) { state.deckPos[activeDeckId] = p - 1; saveState(); renderActiveDeck(); }
+    }
+    function deckNext() {
+      const deck = DECKS.find(d => d.id === activeDeckId);
+      const idxs = getFilteredIdxs(deck);
+      const p = state.deckPos[activeDeckId] || 0;
+      if (p < idxs.length) { state.deckPos[activeDeckId] = p + 1; saveState(); renderActiveDeck(); }
+      else backToReadingMenu();
+    }
+    function toggleFlip() {
+      const el = document.getElementById('flip-inner-el');
+      if (el) el.classList.toggle('is-flipped');
+    }
+    function markCard(status) {
+      const deck = DECKS.find(d => d.id === activeDeckId);
+      const idxs = getFilteredIdxs(deck);
+      const p = state.deckPos[activeDeckId] || 0;
+      if (p >= idxs.length) return;
+      state.cardStatus[`${deck.id}_${idxs[p]}`] = status;
+      saveState();
+      showToast(status === 'known' ? 'Đã đánh dấu: Đã nắm' : 'Đã đánh dấu: Cần xem lại');
+      renderActiveDeck();
+    }
+    function tapKeyword(key, wi) {
+      const arr = state.kwPicked[key] || [];
+      if (arr.includes(wi)) state.kwPicked[key] = arr.filter(x => x !== wi);
+      else state.kwPicked[key] = [...arr, wi];
+      saveState(); renderActiveDeck();
+    }
+
+    function renderActiveDeck() {
+      document.getElementById('reading-menu').classList.add('hidden');
+      document.getElementById('reading-deck').classList.remove('hidden');
+      const deck = DECKS.find(d => d.id === activeDeckId);
+      const idxs = getFilteredIdxs(deck);
+      const pos = Math.min(state.deckPos[activeDeckId] || 0, idxs.length);
+      const isTest = pos >= idxs.length;
+
+      document.getElementById('deck-heading').textContent = deck.title;
+      ['all','base','adv'].forEach(f => {
+        document.getElementById(`df-${f}`).className = state.deckFilter === f
+          ? 'px-2.5 py-1 rounded-lg text-xs font-semibold border border-accent bg-accent text-white transition'
+          : 'px-2.5 py-1 rounded-lg text-xs font-semibold border border-line bg-card text-sub hover:text-ink transition';
+      });
+      document.getElementById('deck-counter').textContent = isTest ? 'Mini-test (6 câu)' : `${pos + 1} / ${idxs.length}`;
+      document.getElementById('deck-bar').style.width = `${Math.round(((pos + 1) / (idxs.length + 1)) * 100)}%`;
+      document.getElementById('btn-d-prev').disabled = pos === 0;
+      document.getElementById('btn-d-next').textContent = isTest ? 'Về menu thể loại' : (pos === idxs.length - 1 ? 'Làm mini-test →' : 'Tiếp theo →');
+      document.getElementById('deck-mark-group').classList.toggle('hidden', isTest);
+      document.getElementById('space-hint').classList.toggle('hidden', isTest);
+
+      const stage = document.getElementById('deck-stage');
+      if (isTest) { renderMiniTest(deck, stage); return; }
+
+      const origIdx = idxs[pos];
+      const item = deck.items[origIdx];
+      const key = `${deck.id}_${origIdx}`;
+      const st = state.cardStatus[key];
+      const badgeCls = item.tier === 'adv' ? 'bg-adv-soft text-adv' : 'bg-accent-soft text-accent';
+
+      if (item.type === 'flip') {
+        const pickedKw = state.kwPicked[key] || [];
+        const kwBlock = item.tapWords ? `
+          <div onclick="event.stopPropagation()" class="space-y-1.5 pt-1">
+            <div class="text-[11px] font-semibold text-sub">Thử chạm từ khóa trong đoạn trước khi lật:</div>
+            <div class="flex flex-wrap gap-1.5">
+              ${item.tapWords.map((w, wi) => {
+                const isPicked = pickedKw.includes(wi);
+                const isOk = item.tapAns.includes(wi);
+                const c = isPicked ? (isOk ? 'bg-ok-soft border-ok text-ok font-semibold' : 'bg-warn-soft border-warn text-warn') : 'bg-card border-line text-ink hover:border-accent';
+                return `<button onclick="tapKeyword('${key}', ${wi})" class="px-2.5 py-1 rounded-lg border text-xs transition">${escapeHtml(w)}</button>`.replace('class="', `class="${c} `);
+              }).join('')}
+            </div>
+          </div>` : '';
+
+        stage.innerHTML = `
+          <div class="flip-scene">
+            <div id="flip-inner-el" class="flip-inner cursor-pointer" onclick="toggleFlip()">
+              <!-- Front -->
+              <div class="flip-face bg-card border border-line rounded-card p-5 md:p-7 soft-shadow min-h-[340px] flex flex-col justify-between gap-4">
+                <div class="space-y-3">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold ${badgeCls}">${item.badge}</span>
+                    ${st ? `<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold ${st === 'known' ? 'bg-ok-soft text-ok' : 'bg-warn-soft text-warn'}">${st === 'known' ? 'Đã nắm' : 'Xem lại'}</span>` : ''}
+                  </div>
+                  <h3 class="text-base md:text-lg font-bold text-ink leading-snug">${item.q}</h3>
+                  <div class="p-4 rounded-xl bg-paper border border-line text-sm text-ink leading-relaxed whitespace-pre-line">${item.excerpt}</div>
+                  ${kwBlock}
+                </div>
+                <div class="text-center text-xs font-semibold text-sub pt-2 border-t border-line">Tự nghĩ đáp án trong đầu → Chạm thẻ để lật</div>
+              </div>
+              <!-- Back -->
+              <div class="flip-face flip-back bg-card border border-accent/45 rounded-card p-5 md:p-7 soft-shadow flex flex-col justify-between gap-4">
+                <div class="space-y-3.5">
+                  <div class="flex items-center justify-between">
+                    <span class="px-2.5 py-0.5 rounded-full bg-ok-soft text-ok text-xs font-semibold">Đáp án chuẩn</span>
+                    <span class="text-[11px] text-sub">Chạm để lật lại</span>
+                  </div>
+                  <p class="text-sm md:text-[15px] text-ink leading-relaxed">${item.ans}</p>
+                  <div class="p-3.5 rounded-xl bg-accent-soft text-xs md:text-sm text-ink leading-relaxed">
+                    <strong class="text-accent">Công thức làm câu tương tự:</strong> ${item.formula}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>`;
+      } else {
+        const picked = state.quizPick[key];
+        const done = picked !== undefined;
+        stage.innerHTML = `
+          <div class="bg-card border border-line rounded-card p-5 md:p-7 soft-shadow space-y-4 min-h-[300px]">
+            <div class="flex items-center justify-between">
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold ${badgeCls}">${item.badge}</span>
+              ${st ? `<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold ${st === 'known' ? 'bg-ok-soft text-ok' : 'bg-warn-soft text-warn'}">${st === 'known' ? 'Đã nắm' : 'Xem lại'}</span>` : ''}
+            </div>
+            <h3 class="text-base md:text-lg font-bold text-ink leading-snug">${item.q}</h3>
+            <div class="space-y-2">
+              ${item.opts.map((o, oi) => {
+                let cls = 'bg-paper border-line text-ink hover:border-accent/50';
+                if (done) {
+                  if (oi === item.ans) cls = 'bg-ok-soft border-ok text-ok font-semibold';
+                  else if (oi === picked) cls = 'bg-warn-soft border-warn text-warn';
+                  else cls = 'bg-paper/60 border-line text-sub';
+                }
+                return `<button ${done ? 'disabled' : ''} onclick="pickQuiz('${key}', ${oi})" class="w-full text-left px-4 py-3 rounded-xl border text-xs md:text-sm transition ${cls}">${String.fromCharCode(65 + oi)}. ${o}</button>`;
+              }).join('')}
+            </div>
+            ${done ? `<div class="p-3.5 rounded-xl text-xs md:text-sm ${picked === item.ans ? 'bg-ok-soft text-ok' : 'bg-warn-soft text-warn'}"><strong>${picked === item.ans ? 'Chính xác.' : 'Chưa đúng.'}</strong> ${item.exp}</div>` : ''}
+          </div>`;
+      }
+    }
+    function pickQuiz(key, oi) { state.quizPick[key] = oi; saveState(); renderActiveDeck(); }
+
+    function calcTestScore(deck) {
+      let score = 0;
+      deck.test.mcq.forEach((m, qi) => { if (state.testMcq[`${deck.id}_${qi}`] === m.ans) score += 1.0; });
+      deck.test.short.forEach((s, si) => {
+        s.checks.forEach((_, ci) => { if (state.testCheck[`${deck.id}_${si}_${ci}`]) score += 0.5; });
+      });
+      return Math.min(6.0, score);
+    }
+
+    function renderMiniTest(deck, stage) {
+      const score = calcTestScore(deck);
+      const best = state.bestScore[deck.id];
+      stage.innerHTML = `
+        <div class="bg-card border border-line rounded-card p-5 md:p-6 soft-shadow space-y-6">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-line">
+            <div>
+              <h3 class="text-base font-bold text-ink">Mini-test · ${deck.title} (6 câu / 6,0 điểm)</h3>
+              <p class="text-xs text-sub">4 câu trắc nghiệm tự chấm (4,0đ) + 2 câu trả lời ngắn tự tick (2,0đ).</p>
+            </div>
+            <div class="px-3 py-1 rounded-full bg-accent text-white text-sm font-bold">${score.toFixed(1).replace('.', ',')} / 6,0 đ</div>
+          </div>
+
+          <div class="space-y-4">
+            ${deck.test.mcq.map((m, qi) => {
+              const k = `${deck.id}_${qi}`;
+              const p = state.testMcq[k];
+              const ansd = p !== undefined;
+              return `
+                <div class="space-y-2">
+                  <p class="text-xs md:text-sm font-semibold text-ink">Câu ${qi + 1} (1,0đ): ${m.q}</p>
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+                    ${m.opts.map((o, oi) => {
+                      let cls = 'bg-paper border-line text-ink hover:border-accent/50';
+                      if (ansd) {
+                        if (oi === m.ans) cls = 'bg-ok-soft border-ok text-ok font-semibold';
+                        else if (oi === p) cls = 'bg-warn-soft border-warn text-warn';
+                        else cls = 'bg-paper/60 border-line text-sub';
+                      }
+                      return `<button ${ansd ? 'disabled' : ''} onclick="pickTestMcq('${k}', ${oi})" class="text-left px-3 py-2 rounded-lg border text-xs transition ${cls}">${String.fromCharCode(65 + oi)}. ${o}</button>`;
+                    }).join('')}
+                  </div>
+                  ${ansd ? `<p class="text-[11px] text-sub italic">${m.exp}</p>` : ''}
+                </div>`;
+            }).join('')}
+          </div>
+
+          <div class="space-y-4 pt-4 border-t border-line">
+            ${deck.test.short.map((s, si) => {
+              const sk = `${deck.id}_${si}`;
+              const val = state.testShort[sk] || '';
+              return `
+                <div class="space-y-2">
+                  <p class="text-xs md:text-sm font-semibold text-ink">${s.q}</p>
+                  <textarea oninput="saveShort('${sk}', this.value)" rows="2" placeholder="Gõ ngắn 1–2 câu để tự đối chiếu..." class="w-full p-3 rounded-xl bg-paper border border-line text-xs md:text-sm focus:bg-card focus:outline-none focus:border-accent">${escapeHtml(val)}</textarea>
+                  <button onclick="document.getElementById('chk-${sk}').classList.toggle('hidden')" class="text-xs font-semibold text-accent hover:underline">▸ Hiện đáp án chuẩn &amp; tự chấm (0,5đ/tiêu chí)</button>
+                  <div id="chk-${sk}" class="hidden p-3.5 rounded-xl bg-ok-soft/60 border border-ok-border space-y-2 text-xs">
+                    <p class="text-ink"><strong>Đáp án chuẩn:</strong> ${s.ans}</p>
+                    <div class="space-y-1">
+                      ${s.checks.map((c, ci) => {
+                        const ck = `${sk}_${ci}`;
+                        const checked = !!state.testCheck[ck];
+                        return `<label class="flex items-center gap-2 cursor-pointer text-ok"><input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleTestCheck('${ck}', this.checked)" class="accent-[#2F6F4E]"/><span>${c}</span></label>`;
+                      }).join('')}
+                    </div>
+                  </div>
+                </div>`;
+            }).join('')}
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-line">
+            <div class="text-xs text-sub">
+              ${score < 4.5 ? '<span class="text-warn font-semibold">Gợi ý:</span> Nên xem lại các công thức trong tab <strong>Kho kiến thức</strong> để chắc tay hơn.' : '<span class="text-ok font-semibold">Rất tốt!</span> Bạn đã nắm vững chuyên đề này.'}
+              ${best !== undefined ? `<br>Điểm cao nhất đã lưu: <strong>${best.toFixed(1).replace('.', ',')}/6,0đ</strong>.` : ''}
+            </div>
+            <button onclick="saveBestScore('${deck.id}')" class="px-5 py-2.5 rounded-xl bg-ok text-white text-xs md:text-sm font-semibold hover:opacity-95 transition">Lưu điểm (${score.toFixed(1).replace('.', ',')}/6,0đ)</button>
+          </div>
+        </div>`;
+    }
+    function pickTestMcq(k, oi) { state.testMcq[k] = oi; saveState(); renderActiveDeck(); }
+    function saveShort(sk, val) { state.testShort[sk] = val; saveState(); }
+    function toggleTestCheck(ck, checked) { state.testCheck[ck] = checked; saveState(); renderActiveDeck(); }
+    function saveBestScore(id) {
+      const deck = DECKS.find(d => d.id === id);
+      const score = calcTestScore(deck);
+      if (state.bestScore[id] === undefined || score > state.bestScore[id]) {
+        state.bestScore[id] = score;
+      }
+      saveState();
+      updateHeaderChip();
+      showToast(`Đã lưu điểm: ${score.toFixed(1).replace('.', ',')}/6,0đ`);
+      renderActiveDeck();
+    }
+
+    // =========================================================================
+    // 8. RENDER TAB 3: CẨM NANG VIẾT (ACCORDION)
+    // =========================================================================
+    function renderWritingTab() {
+      document.getElementById('writing-body').innerHTML = WRITING_GUIDES.map((g, idx) => {
+        const open = !!state.wOpen[idx];
+        return `
+          <div class="bg-card border border-line rounded-card overflow-hidden soft-shadow">
+            <button onclick="state.wOpen[${idx}]=!state.wOpen[${idx}];saveState();renderWritingTab()" class="w-full p-5 text-left flex items-center justify-between gap-3 hover:bg-paper/60 transition">
+              <div class="space-y-1">
+                <span class="px-2 py-0.5 rounded-full bg-adv-soft text-adv text-[11px] font-semibold">${g.tag}</span>
+                <h2 class="text-sm md:text-base font-bold text-ink">${g.title}</h2>
+              </div>
+              <span class="text-sub font-bold text-sm shrink-0">${open ? '▾' : '▸'}</span>
+            </button>
+            ${open ? `<div class="px-5 pb-5 pt-1 border-t border-line/60">${g.content}</div>` : ''}
+          </div>`;
+      }).join('');
+    }
+
+    // Keyboard shortcuts for Reading Deck
+    document.addEventListener('keydown', e => {
+      if (state.mainTab !== 'reading' || !activeDeckId) return;
+      if (['TEXTAREA', 'INPUT'].includes(document.activeElement.tagName)) return;
+      const deck = DECKS.find(d => d.id === activeDeckId);
+      const idxs = getFilteredIdxs(deck);
+      const p = state.deckPos[activeDeckId] || 0;
+      if (e.code === 'Space' && p < idxs.length && deck.items[idxs[p]].type === 'flip') {
+        e.preventDefault();
+        toggleFlip();
+      } else if (e.code === 'ArrowRight') {
+        deckNext();
+      } else if (e.code === 'ArrowLeft') {
+        deckPrev();
+      }
+    });
+
+    // Init
+    updateHeaderChip();
+    switchMain(state.mainTab || 'knowledge');
+  </script>
+</body>
+</html>
